@@ -22,6 +22,7 @@
   --cyan: #00d4ff;
   --blue: #4d7cff;
   --pink: #ff4fd8;
+  --twitch: #a970ff;
   --font-display: "Jersey 10", "Arial Narrow", Impact, sans-serif;
   --font-mono: "Helix Mono", ui-monospace, "Courier New", monospace;
   --pad: clamp(16px, 3.2vw, 44px);

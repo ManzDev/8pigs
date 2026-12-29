@@ -15,8 +15,9 @@
 
 .panel { animation: rise 0.5s var(--ease) both; }
 #panel-details { animation-delay: 0.04s; }
+#panel-twitch { animation-delay: 0.07s; }
 #panel-channels { animation-delay: 0.1s; }
-#player-panel { animation-delay: 0.16s; }
+#player-panel { animation-delay: 0.13s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

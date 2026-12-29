@@ -1,42 +1,26 @@
-import { icons } from '../utils/icons.js';
 import { pad2 } from '../utils/format.js';
 import { drawPattern } from './patternCanvas.js';
+import { channelMarkup } from './channelMarkup.js';
+import { bindChannelDrop } from './channelDrop.js';
 
-function channelMarkup(instrument, index, channel) {
-  const volume = Math.round(channel.volume * 100);
-  const id = instrument.id;
-  return `
-    <article class="channel${channel.muted ? ' is-muted' : ''}" data-channel="${id}" style="--ch:${instrument.color};--val:${volume}%">
-      <div class="channel-id">
-        <span class="channel-num" aria-hidden="true">${pad2(index + 1)}</span>
-        <span class="channel-swatch" aria-hidden="true"></span>
-        <div class="channel-name-wrap">
-          <h3 class="channel-name">${instrument.name}</h3>
-          <p class="channel-role">${instrument.role}</p>
-        </div>
-        <button class="seed-btn" type="button" data-action="reroll" aria-label="Cambiar semilla de ${instrument.name}" title="Cambiar semilla">
-          <span class="seed-label">SEED</span><span class="seed-value" data-seed>${channel.seed}</span><span class="seed-icon" aria-hidden="true">${icons.reroll}</span>
-        </button>
-      </div>
-      <div class="channel-pattern">
-        <canvas class="pattern-canvas" aria-hidden="true"></canvas>
-        <span class="pattern-count" data-count>—</span>
-      </div>
-      <div class="channel-mix">
-        <button class="mute-btn" type="button" data-action="mute" aria-pressed="${channel.muted}" aria-label="Silenciar o activar ${instrument.name}">
-          <span class="mute-led" aria-hidden="true"></span><span data-mute-label>${channel.muted ? 'MUTE' : 'ON'}</span>
-        </button>
-        <label class="channel-vol">
-          <span class="sr-only">Volumen de ${instrument.name}</span>
-          <input class="range range-ch" type="range" min="0" max="100" step="1" value="${volume}" data-action="volume">
-          <output class="vol-out" data-vol-out>${volume}%</output>
-        </label>
-      </div>
-    </article>`;
+function setChannelUser(row, nick, active) {
+  const badge = row.querySelector('[data-channel-user]');
+  if (!badge) return;
+  const show = Boolean(active && nick);
+  badge.hidden = !show;
+  badge.textContent = show ? `@${nick} · TWITCH` : '';
+}
+
+export function syncChannelTwitch(root, state) {
+  root.querySelectorAll('.channel').forEach((row) => {
+    const channel = state.channels.find((c) => c.id === row.dataset.channel);
+    setChannelUser(row, channel?.twitchUser, state.twitch.enabled);
+  });
 }
 
 export function renderChannels(root, state, instruments) {
   root.innerHTML = instruments.map((instrument, index) => channelMarkup(instrument, index, state.channels.find((c) => c.id === instrument.id))).join('');
+  syncChannelTwitch(root, state);
 }
 
 export function updateChannels(root, state, arrangement) {
@@ -47,6 +31,7 @@ export function updateChannels(root, state, arrangement) {
     if (!channel || !part) return;
     row.querySelector('[data-seed]').textContent = channel.seed;
     row.querySelector('[data-count]').textContent = `${pad2(part.events.length)} EVENTOS`;
+    setChannelUser(row, channel.twitchUser, state.twitch.enabled);
     drawPattern(row.querySelector('.pattern-canvas'), part, arrangement.ctx);
   });
 }
@@ -54,6 +39,11 @@ export function updateChannels(root, state, arrangement) {
 export function updateChannelSeed(root, id, seed) {
   const target = root.querySelector(`.channel[data-channel="${id}"] [data-seed]`);
   if (target) target.textContent = seed;
+}
+
+export function updateChannelUser(root, id, nick, active) {
+  const row = root.querySelector(`.channel[data-channel="${id}"]`);
+  if (row) setChannelUser(row, nick, active);
 }
 
 function setMutedUI(row, muted) {
@@ -90,4 +80,5 @@ export function bindChannels(root, state, handlers) {
     row.querySelector('[data-vol-out]').textContent = `${value}%`;
     handlers.onMixChange();
   });
+  bindChannelDrop(root, state, handlers.onAssignUser);
 }

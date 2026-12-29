@@ -2,7 +2,7 @@ import { downloadBlob, encodeWav, wavFilename } from './audio/wav.js';
 import { randomizeSong, rerollAll, rerollChannel, saveState } from './state.js';
 import { debounce } from './utils/format.js';
 import { updateDetails } from './ui/details.js';
-import { updateChannelSeed } from './ui/channels.js';
+import { updateChannelSeed, updateChannelUser } from './ui/channels.js';
 import { syncLoop } from './ui/playerPanel.js';
 
 export function createActions(app) {
@@ -38,14 +38,23 @@ export function createActions(app) {
 
   function newVariation() {
     rerollAll(app.state);
+    updateChannelsTwitchLabels();
     persist();
     scheduleRender();
+  }
+
+  function updateChannelsTwitchLabels() {
+    app.state.channels.forEach((channel) => {
+      updateChannelSeed(app.ui.channels, channel.id, channel.seed);
+      updateChannelUser(app.ui.channels, channel.id, channel.twitchUser, app.state.twitch.enabled);
+    });
   }
 
   function rerollChannelSeed(id) {
     rerollChannel(app.state, id);
     const channel = app.state.channels.find((item) => item.id === id);
     updateChannelSeed(app.ui.channels, id, channel.seed);
+    updateChannelUser(app.ui.channels, id, channel.twitchUser, app.state.twitch.enabled);
     persist();
     scheduleRender();
   }
@@ -87,5 +96,5 @@ export function createActions(app) {
     playToggle();
   }
 
-  return { songChange, mixChange, newSong, newVariation, rerollChannelSeed, loopToggle, masterVolume, seek, playToggle, download, keydown, resize, persist };
+  return { songChange, mixChange, newSong, newVariation, rerollChannelSeed, loopToggle, masterVolume, seek, playToggle, download, keydown, resize, persist, scheduleRender };
 }

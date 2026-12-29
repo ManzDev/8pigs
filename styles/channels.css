@@ -11,6 +11,10 @@
 .channel-name-wrap { grid-row: 1; min-width: 0; transition: opacity 0.25s; }
 .channel-name { font-size: 30px; line-height: 0.82; letter-spacing: 0.02em; }
 .channel-role { margin-top: 2px; overflow: hidden; font-size: 9px; letter-spacing: 0.03em; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.channel-user { display: inline-flex; max-width: 100%; margin-top: 4px; padding: 1px 5px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--twitch) 55%, transparent); background: rgba(169, 112, 255, 0.12); font-size: 8px; letter-spacing: 0.1em; color: var(--twitch); text-overflow: ellipsis; white-space: nowrap; }
+.channel-user[hidden] { display: none; }
+.channel.is-drop-target { outline: 1px dashed var(--twitch); outline-offset: -1px; background: linear-gradient(90deg, rgba(169, 112, 255, 0.16), transparent 70%); }
+.channel.is-drop-target::before { top: 5px; bottom: 5px; }
 .seed-btn { grid-column: 1 / -1; justify-self: start; display: inline-flex; align-items: center; gap: 6px; padding: 2px 7px; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, 0.02); font-size: 9px; letter-spacing: 0.08em; color: var(--soft); transition: border-color 0.2s, background 0.2s, color 0.2s; }
 .seed-btn:hover { border-color: var(--ch); background: rgba(255, 255, 255, 0.05); color: var(--paper); }
 .seed-label { color: var(--dim); letter-spacing: 0.14em; }

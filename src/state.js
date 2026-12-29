@@ -16,16 +16,19 @@ export function createState() {
         seed: previous?.seed || randomSeed(),
         volume: previous?.volume ?? instrument.volume,
         muted: previous?.muted ?? false,
+        twitchUser: previous?.twitchUser ?? '',
       };
     }),
     masterVolume: saved?.masterVolume ?? DEFAULTS.masterVolume,
     loop: saved?.loop ?? DEFAULTS.loop,
+    twitch: saved?.twitch ?? { enabled: false, users: [] },
   };
 }
 
 export function rerollAll(state) {
   state.channels.forEach((channel) => {
     channel.seed = randomSeed();
+    channel.twitchUser = '';
   });
 }
 
@@ -48,7 +51,9 @@ export function randomizeSong(state) {
 
 export function rerollChannel(state, id) {
   const channel = state.channels.find((item) => item.id === id);
-  if (channel) channel.seed = randomSeed();
+  if (!channel) return;
+  channel.seed = randomSeed();
+  channel.twitchUser = '';
 }
 
 export { saveState };

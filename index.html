@@ -5,7 +5,7 @@
   <title>8PIGS — Generador de música 8-bit</title><meta name="description" content="8PIGS: generador procedural de música chiptune 8-bit. Siete canales, semillas por instrumento, Web Audio y descarga WAV. Todo en tu navegador.">
   <meta name="theme-color" content="#000000"><link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles/base.css"><link rel="stylesheet" href="styles/controls.css"><link rel="stylesheet" href="styles/layout.css"><link rel="stylesheet" href="styles/details.css">
-  <link rel="stylesheet" href="styles/channels.css"><link rel="stylesheet" href="styles/player.css"><link rel="stylesheet" href="styles/animations.css"><link rel="stylesheet" href="styles/responsive.css">
+  <link rel="stylesheet" href="styles/twitch.css"><link rel="stylesheet" href="styles/channels.css"><link rel="stylesheet" href="styles/player.css"><link rel="stylesheet" href="styles/animations.css"><link rel="stylesheet" href="styles/responsive.css">
   <script type="module" src="src/main.js"></script>
 </head>
 <body id="top">
@@ -26,16 +26,33 @@
         </header>
         <div class="details-grid" id="details-controls"></div>
       </section>
+      <section class="panel panel-twitch" id="panel-twitch" aria-labelledby="twitch-heading">
+        <header class="panel-head">
+          <div class="panel-heading"><span class="panel-num" aria-hidden="true">02</span><div class="panel-titles"><h2 class="panel-title" id="twitch-heading">SEMILLAS DE TWITCH</h2><p class="panel-kicker">CHAT → SEEDS</p></div></div>
+          <div class="panel-tools">
+            <span class="status-chip" id="twitch-status" data-state="idle" role="status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i><span id="twitch-status-text">DESACTIVADO</span></span>
+            <label class="twitch-switch" for="twitch-toggle"><input id="twitch-toggle" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span>ACTIVAR</span></label>
+          </div>
+        </header>
+        <div class="twitch-body" id="twitch-body" hidden>
+          <div class="twitch-bar">
+            <button class="btn btn-rec" id="twitch-rec-btn" type="button" aria-pressed="false"><span data-rec-label>🔴 REC</span></button>
+            <span class="twitch-live" id="twitch-live" aria-live="polite"></span>
+            <span class="twitch-hint" id="twitch-hint">ARRASTRA UN USUARIO HASTA UN CANAL DE INSTRUMENTO</span>
+          </div>
+          <div class="twitch-users" id="twitch-users"></div>
+        </div>
+      </section>
       <section class="panel panel-channels" id="panel-channels" aria-labelledby="channels-heading">
         <header class="panel-head">
-          <div class="panel-heading"><span class="panel-num" aria-hidden="true">02</span><div class="panel-titles"><h2 class="panel-title" id="channels-heading">CANALES / INSTRUMENTOS</h2><p class="panel-kicker">INSTRUMENTS &amp; SEEDS</p></div></div>
+          <div class="panel-heading"><span class="panel-num" aria-hidden="true">03</span><div class="panel-titles"><h2 class="panel-title" id="channels-heading">CANALES / INSTRUMENTOS</h2><p class="panel-kicker">INSTRUMENTS &amp; SEEDS</p></div></div>
           <p class="panel-note">7 CANALES · UNA SEMILLA POR PATRÓN</p>
         </header>
         <div class="channel-list" id="channel-list"></div>
       </section>
       <section class="panel panel-player" id="player-panel" aria-labelledby="player-title">
         <header class="panel-head">
-          <div class="panel-heading"><span class="panel-num" aria-hidden="true">03</span><div class="panel-titles"><h2 class="panel-title" id="player-title">ONDA DE REPRODUCCIÓN</h2><p class="panel-kicker">PLAYBACK &amp; EXPORT</p></div></div>
+          <div class="panel-heading"><span class="panel-num" aria-hidden="true">04</span><div class="panel-titles"><h2 class="panel-title" id="player-title">ONDA DE REPRODUCCIÓN</h2><p class="panel-kicker">PLAYBACK &amp; EXPORT</p></div></div>
           <div class="panel-tools">
             <span class="status-chip" id="render-status" data-state="rendering" role="status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i><span id="render-status-text">SINTETIZANDO</span></span>
             <button class="btn btn-download" id="download-btn" type="button" disabled><span class="icon" data-icon="download" aria-hidden="true"></span><span>DESCARGAR .WAV</span></button>

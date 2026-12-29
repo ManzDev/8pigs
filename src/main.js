@@ -7,6 +7,7 @@ import { hydrateIcons } from './utils/icons.js';
 import { renderDetails, updateDetails } from './ui/details.js';
 import { bindChannels, renderChannels, updateChannels } from './ui/channels.js';
 import { buildWaveform, paintWaveform } from './ui/waveform.js';
+import { setupTwitch } from './twitch/setup.js';
 import {
   bindPlayerPanel, setPlayingUI, setReadyUI, setRenderStatus,
   syncLoop, syncMaster, updateProgress, updateTrackStats,
@@ -17,6 +18,7 @@ const ui = {
   newVariation: document.querySelector('#new-variation-btn'),
   details: document.querySelector('#details-controls'),
   channels: document.querySelector('#channel-list'),
+  twitch: document.querySelector('#panel-twitch'),
   canvas: document.querySelector('#waveform'),
 };
 
@@ -72,7 +74,12 @@ app.onResize = onResize;
 hydrateIcons(document);
 renderDetails(ui.details, state, { onSongChange: actions.songChange });
 renderChannels(ui.channels, state, instruments);
-bindChannels(ui.channels, state, { onMixChange: actions.mixChange, onRerollChannel: actions.rerollChannelSeed });
+const twitchActions = setupTwitch(app, ui, actions);
+bindChannels(ui.channels, state, {
+  onMixChange: actions.mixChange,
+  onRerollChannel: actions.rerollChannelSeed,
+  onAssignUser: twitchActions.assignUser,
+});
 bindPlayerPanel(document, {
   onPlayToggle: actions.playToggle,
   onLoopToggle: actions.loopToggle,
