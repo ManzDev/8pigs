@@ -1,5 +1,4 @@
-import { ampEnvelope, pulseWave } from '../audio/dsp.js';
-import { midiToFreq } from '../music/theory.js';
+import { addTone, createSongTrack, playTrack } from '../audio/chip.js';
 
 const PATTERNS = [
   { step: 0.25, mask: 'x.xx.xx.x.xx.xx.', order: [0, 1, 2, 3, 2, 1] },
@@ -15,7 +14,7 @@ export default {
   name: 'SYNTH',
   role: 'Arpegio de acordes',
   color: '#32d74b',
-  pan: 0.1,
+  pan: 0,
   volume: 0.55,
 
   generate(ctx, rng) {
@@ -44,24 +43,10 @@ export default {
   },
 
   render(ctx, out, song, events) {
-    const spb = 60 / song.bpm;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 3600;
-    filter.Q.value = 1.3;
-    filter.connect(out);
+    const track = createSongTrack(ctx, song);
     for (const ev of events) {
-      const t = ev.beat * spb;
-      const dur = ev.dur * spb;
-      const gain = ctx.createGain();
-      ampEnvelope(gain.gain, t, dur, 0.24 * ev.vel, { a: 0.003, d: 0.12, s: 0.28, r: 0.03 });
-      gain.connect(filter);
-      const osc = ctx.createOscillator();
-      osc.setPeriodicWave(pulseWave(ctx, 0.125));
-      osc.frequency.setValueAtTime(midiToFreq(ev.midi), t);
-      osc.connect(gain);
-      osc.start(t);
-      osc.stop(t + dur + 0.07);
+      addTone(track, song, ev, { duty: 0.125, gain: 0.35, decay: 0.035, gate: 0.88 });
     }
+    playTrack(ctx, out, track);
   },
 };

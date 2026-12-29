@@ -1,12 +1,11 @@
-import { ampEnvelope } from '../audio/dsp.js';
-import { midiToFreq } from '../music/theory.js';
+import { addTone, createSongTrack, playTrack } from '../audio/chip.js';
 
 export default {
   id: 'pad',
   name: 'PAD',
   role: 'Colchón armónico',
   color: '#00d4ff',
-  pan: -0.14,
+  pan: 0,
   volume: 0.5,
 
   generate(ctx, rng) {
@@ -22,34 +21,10 @@ export default {
   },
 
   render(ctx, out, song, events) {
-    const spb = 60 / song.bpm;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 1350;
-    filter.Q.value = 0.7;
-    filter.connect(out);
-    const lfo = ctx.createOscillator();
-    const depth = ctx.createGain();
-    lfo.frequency.value = 0.16;
-    depth.gain.value = 380;
-    lfo.connect(depth).connect(filter.frequency);
-    lfo.start(0);
+    const track = createSongTrack(ctx, song);
     for (const ev of events) {
-      const t = ev.beat * spb;
-      const dur = ev.dur * spb;
-      const end = t + dur + 0.5;
-      const gain = ctx.createGain();
-      ampEnvelope(gain.gain, t, dur, 0.18 * ev.vel, { a: 0.22, d: 0.35, s: 0.72, r: 0.38 });
-      gain.connect(filter);
-      for (const [type, detune] of [['sawtooth', -7], ['triangle', 7]]) {
-        const osc = ctx.createOscillator();
-        osc.type = type;
-        osc.frequency.setValueAtTime(midiToFreq(ev.midi), t);
-        osc.detune.setValueAtTime(detune, t);
-        osc.connect(gain);
-        osc.start(t);
-        osc.stop(end);
-      }
+      addTone(track, song, ev, { duty: 0.125, gain: 0.16, decay: 1.2, gate: 0.98 });
     }
+    playTrack(ctx, out, track);
   },
 };

@@ -1,5 +1,8 @@
-import { ampEnvelope, pulseWave } from '../audio/dsp.js';
-import { degreeToMidi, midiToFreq } from '../music/theory.js';
+import { addTone, createSongTrack, playTrack, waveTable } from '../audio/chip.js';
+import { degreeToMidi } from '../music/theory.js';
+
+// Game Boy wave channel timbre: stepped triangle.
+const BASS_WAVE = waveTable((p) => 1 - 4 * Math.abs(p - 0.5));
 
 // Each step is [16th-step, semitone offset from chord root, length in 16th steps].
 const PATTERNS = [
@@ -41,31 +44,10 @@ export default {
   },
 
   render(ctx, out, song, events) {
-    const spb = 60 / song.bpm;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 1400;
-    filter.Q.value = 1.2;
-    filter.connect(out);
+    const track = createSongTrack(ctx, song);
     for (const ev of events) {
-      const t = ev.beat * spb;
-      const dur = ev.dur * spb;
-      const end = t + dur + 0.08;
-      const freq = midiToFreq(ev.midi);
-      const gain = ctx.createGain();
-      ampEnvelope(gain.gain, t, dur, 0.34 * ev.vel, { a: 0.006, d: 0.05, s: 0.72, r: 0.035 });
-      gain.connect(filter);
-      for (const [type, level] of [[pulseWave(ctx, 0.25), 1], ['triangle', 0.55]]) {
-        const osc = ctx.createOscillator();
-        if (typeof type === 'string') osc.type = type;
-        else osc.setPeriodicWave(type);
-        osc.frequency.setValueAtTime(freq, t);
-        const levelGain = ctx.createGain();
-        levelGain.gain.value = level;
-        osc.connect(levelGain).connect(gain);
-        osc.start(t);
-        osc.stop(end);
-      }
+      addTone(track, song, ev, { wave: BASS_WAVE, gain: 0.36, decay: 0.5, gate: 0.9 });
     }
+    playTrack(ctx, out, track);
   },
 };

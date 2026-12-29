@@ -1,11 +1,11 @@
-import { ampEnvelope, noise } from '../audio/dsp.js';
+import { addNoise, createSongTrack, playTrack } from '../audio/chip.js';
 
 export default {
   id: 'hihat',
   name: 'HIHAT',
   role: 'Charles cerrados y abiertos',
   color: '#ffd60a',
-  pan: 0.22,
+  pan: 0,
   volume: 0.55,
 
   generate(ctx, rng) {
@@ -31,21 +31,15 @@ export default {
   },
 
   render(ctx, out, song, events) {
-    const spb = 60 / song.bpm;
-    const highpass = ctx.createBiquadFilter();
-    highpass.type = 'highpass';
-    highpass.frequency.value = 6500;
-    highpass.connect(out);
+    const track = createSongTrack(ctx, song);
     for (const ev of events) {
-      const t = ev.beat * spb;
-      const dur = ev.open ? 0.22 : 0.035;
-      const peak = (ev.open ? 0.42 : 0.36) * (ev.vel / 0.55);
-      const src = noise(ctx);
-      const gain = ctx.createGain();
-      ampEnvelope(gain.gain, t, dur, peak, { a: 0.001, d: dur * 0.7, s: 0.08, r: 0.025 });
-      src.connect(gain).connect(highpass);
-      src.start(t, (t * 1.7) % 2);
-      src.stop(t + dur + 0.08);
+      addNoise(track, song, { beat: ev.beat, seconds: ev.open ? 0.16 : 0.028, vel: ev.vel }, {
+        clock: 16000,
+        gain: ev.open ? 0.36 : 0.3,
+        decay: ev.open ? 0.016 : 0.007,
+        short: true,
+      });
     }
+    playTrack(ctx, out, track);
   },
 };

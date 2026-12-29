@@ -1,5 +1,5 @@
-import { ampEnvelope, pulseWave } from '../audio/dsp.js';
-import { degreeToMidi, midiToFreq } from '../music/theory.js';
+import { addTone, createSongTrack, playTrack } from '../audio/chip.js';
+import { degreeToMidi } from '../music/theory.js';
 import { rootDegree, snapDegree, stepDegree } from '../music/melody.js';
 import { pick } from '../music/rng.js';
 
@@ -41,7 +41,7 @@ export default {
   name: 'LEAD',
   role: 'Melodía principal',
   color: '#4d7cff',
-  pan: -0.08,
+  pan: 0,
   volume: 0.64,
 
   generate(ctx, rng) {
@@ -57,33 +57,12 @@ export default {
   },
 
   render(ctx, out, song, events) {
-    const spb = 60 / song.bpm;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.value = 4800;
-    filter.Q.value = 1.1;
-    filter.connect(out);
+    const track = createSongTrack(ctx, song);
     for (const ev of events) {
-      const t = ev.beat * spb;
-      const dur = ev.dur * spb;
-      const end = t + dur + 0.14;
-      const gain = ctx.createGain();
-      ampEnvelope(gain.gain, t, dur, 0.24 * ev.vel, { a: 0.008, d: 0.09, s: 0.66, r: 0.06 });
-      gain.connect(filter);
-      const osc = ctx.createOscillator();
-      osc.setPeriodicWave(pulseWave(ctx, 0.25));
-      osc.frequency.setValueAtTime(midiToFreq(ev.midi), t);
-      osc.connect(gain);
-      const lfo = ctx.createOscillator();
-      const depth = ctx.createGain();
-      lfo.frequency.value = 5.6;
-      depth.gain.setValueAtTime(0, t);
-      depth.gain.linearRampToValueAtTime(7, t + 0.16);
-      lfo.connect(depth).connect(osc.detune);
-      osc.start(t);
-      lfo.start(t);
-      osc.stop(end);
-      lfo.stop(end);
+      addTone(track, song, ev, {
+        duty: 0.25, gain: 0.4, decay: 0.18, vibrato: 0.35, vibratoRate: 6.5, gate: 0.92,
+      });
     }
+    playTrack(ctx, out, track);
   },
 };

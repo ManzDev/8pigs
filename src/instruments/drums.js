@@ -1,4 +1,5 @@
-import { crash, kick, snare, tom } from './drumsKit.js';
+import { createSongTrack, playTrack } from '../audio/chip.js';
+import { addCrash, addKick, addSnare, addTom } from './drumsKit.js';
 
 const PATTERNS = [
   { kick: [0, 8, 10], snare: [4, 12], toms: [] },
@@ -36,13 +37,13 @@ export default {
   },
 
   render(ctx, out, song, events) {
-    const spb = 60 / song.bpm;
+    const track = createSongTrack(ctx, song);
     for (const ev of events) {
-      const t = ev.beat * spb;
-      if (ev.type === 'kick') kick(ctx, out, t, ev.vel);
-      else if (ev.type === 'snare') snare(ctx, out, t, ev.vel);
-      else if (ev.type === 'tom') tom(ctx, out, t, ev.vel, ev.note);
-      else if (ev.type === 'crash') crash(ctx, out, t, ev.vel);
+      if (ev.type === 'kick') addKick(track, song, ev);
+      else if (ev.type === 'snare') addSnare(track, song, ev);
+      else if (ev.type === 'tom') addTom(track, song, ev);
+      else if (ev.type === 'crash') addCrash(track, song, ev);
     }
+    playTrack(ctx, out, track);
   },
 };

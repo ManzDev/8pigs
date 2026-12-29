@@ -42,7 +42,7 @@ export default {
   name: 'VOCALS',
   role: 'Voz formante · respuesta',
   color: '#ff4fd8',
-  pan: 0.12,
+  pan: 0,
   volume: 0.6,
 
   generate(ctx, rng) {
