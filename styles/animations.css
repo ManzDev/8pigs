@@ -1,0 +1,39 @@
+@keyframes pulse-led {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes scan {
+  from { transform: translateX(-14px); opacity: 0.35; }
+  to { transform: translateX(14px); opacity: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes title-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
+.hero-top, .hero-title, .track-card, .hero-bottom, .panel {
+  animation: rise 0.7s var(--ease) both;
+}
+.hero-title { animation-name: title-in; animation-duration: 0.85s; }
+.hero-top { animation-delay: 0.04s; }
+.track-card { animation-delay: 0.1s; }
+.hero-bottom { animation-delay: 0.16s; }
+#panel-details { animation-delay: 0.2s; }
+#panel-channels { animation-delay: 0.26s; }
+#player-panel { animation-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

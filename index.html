@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8PIGS — Generador de música 8-bit</title><meta name="description" content="8PIGS: generador procedural de música chiptune 8-bit. Siete canales, semillas por instrumento, Web Audio y descarga WAV. Todo en tu navegador.">
+  <meta name="theme-color" content="#000000"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/base.css"><link rel="stylesheet" href="styles/controls.css"><link rel="stylesheet" href="styles/layout.css"><link rel="stylesheet" href="styles/details.css">
+  <link rel="stylesheet" href="styles/channels.css"><link rel="stylesheet" href="styles/player.css"><link rel="stylesheet" href="styles/animations.css"><link rel="stylesheet" href="styles/responsive.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body id="top">
+  <div class="bg-grid" aria-hidden="true"></div>
+  <a class="skip-link" href="#panel-details">Saltar a los controles</a>
+  <header class="site-head">
+    <a class="brand" href="#top" aria-label="8PIGS, inicio"><span class="brand-glyph" aria-hidden="true">8</span><span class="brand-word">8PIGS</span><span class="brand-tag">CHIPTUNE LAB</span></a><div class="head-meta" aria-hidden="true"><span class="head-signal"><i></i>AUDIO ENGINE ONLINE</span><span>EST. 2026</span></div>
+    <button class="btn btn-ghost btn-new" id="new-song-btn" type="button"><span class="icon" data-icon="reroll" aria-hidden="true"></span><span>NUEVA CANCIÓN</span></button></header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-top"><span class="eyebrow"><i class="eyebrow-mark" aria-hidden="true"></i>GENERADOR DE MÚSICA 8-BIT</span>
+        <span class="eyebrow eyebrow-muted">WEB AUDIO API · 100% CLIENT-SIDE</span></div>
+      <div class="hero-main">
+        <h1 class="hero-title" id="hero-title"><span class="hero-eight">8</span><span class="hero-pigs">PIGS</span></h1>
+        <aside class="track-card" aria-label="Resumen de la pista actual">
+          <div class="track-card-head"><span>PISTA ACTUAL</span><span class="live"><i aria-hidden="true"></i>EN DIRECTO</span></div>
+          <div class="track-card-body">
+            <div class="track-card-main"><span class="track-key" id="hero-key">D</span><span class="track-scale" id="hero-scale">MENOR</span></div>
+            <dl class="track-facts">
+              <div><dt>BPM</dt><dd id="hero-bpm">124</dd></div>
+              <div><dt>COMPASES</dt><dd id="hero-bars">08</dd></div>
+              <div><dt>CANALES</dt><dd>07</dd></div>
+              <div><dt>DURACIÓN</dt><dd id="hero-duration">16.2s</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+      <div class="hero-bottom"><p class="hero-lead">OCHO BITS.<br>SIETE CANALES.<br><em>CERO SERVIDORES.</em></p>
+        <div class="hero-copy">
+          <p class="hero-desc">Ajusta tempo, tonalidad, escala y compases. Cambia una semilla para reescribir un instrumento. Pulsa play y deja que el motor Web Audio lo sintetice todo, muestra a muestra, en tu navegador.</p>
+          <div class="spectrum" aria-hidden="true"><i style="--c:var(--red)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--yellow)"></i><i style="--c:var(--green)"></i><i style="--c:var(--cyan)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--pink)"></i></div>
+        </div></div>
+    </section>
+    <div class="panels">
+      <section class="panel panel-details" id="panel-details" aria-labelledby="details-heading">
+        <header class="panel-head">
+          <div class="panel-heading"><span class="panel-num" aria-hidden="true">01</span><div class="panel-titles"><h2 class="panel-title" id="details-heading">DETALLES DE LA CANCIÓN</h2><p class="panel-kicker">SONG PARAMETERS</p></div></div>
+          <p class="panel-note">BPM · KEY · SCALE · BARS</p>
+        </header>
+        <div class="details-grid" id="details-controls"></div>
+      </section>
+      <section class="panel panel-channels" id="panel-channels" aria-labelledby="channels-heading">
+        <header class="panel-head">
+          <div class="panel-heading"><span class="panel-num" aria-hidden="true">02</span><div class="panel-titles"><h2 class="panel-title" id="channels-heading">CANALES / INSTRUMENTOS</h2><p class="panel-kicker">INSTRUMENTS &amp; SEEDS</p></div></div>
+          <p class="panel-note">7 CANALES · UNA SEMILLA POR PATRÓN</p>
+        </header>
+        <div class="channel-list" id="channel-list"></div>
+      </section>
+      <section class="panel panel-player" id="player-panel" aria-labelledby="player-title">
+        <header class="panel-head">
+          <div class="panel-heading"><span class="panel-num" aria-hidden="true">03</span><div class="panel-titles"><h2 class="panel-title" id="player-title">ONDA DE REPRODUCCIÓN</h2><p class="panel-kicker">PLAYBACK &amp; EXPORT</p></div></div>
+          <div class="panel-tools">
+            <span class="status-chip" id="render-status" data-state="rendering" role="status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i><span id="render-status-text">SINTETIZANDO</span></span>
+            <button class="btn btn-download" id="download-btn" type="button" disabled><span class="icon" data-icon="download" aria-hidden="true"></span><span>DESCARGAR .WAV</span></button>
+          </div>
+        </header>
+        <div class="transport">
+          <button class="play-btn" id="play-btn" type="button" aria-label="Reproducir" disabled><span class="icon icon-play" data-icon="play" aria-hidden="true"></span><span class="icon icon-pause" data-icon="pause" aria-hidden="true"></span></button>
+          <div class="transport-block time-block">
+            <span class="transport-label">TIEMPO</span>
+            <div class="time-display"><span id="time-current">00:00.00</span><span class="time-sep">/</span><span id="time-total">00:00.00</span></div>
+          </div>
+          <div class="transport-block loop-block">
+            <span class="transport-label">BUCLE</span>
+            <button class="toggle-btn" id="loop-btn" type="button" aria-pressed="false"><span class="icon" data-icon="loop" aria-hidden="true"></span><span>LOOP</span></button>
+          </div>
+          <div class="transport-block master-block">
+            <label class="transport-label" for="master-volume">VOLUMEN GENERAL <output id="master-out" for="master-volume">80%</output></label>
+            <input class="range range-master" id="master-volume" type="range" min="0" max="100" step="1" value="80" style="--val:80%">
+          </div>
+        </div>
+        <div class="wave-shell">
+          <canvas class="waveform" id="waveform" role="img" aria-label="Onda de la canción. Haz clic para mover la reproducción."></canvas>
+          <div class="wave-empty" id="wave-empty" aria-hidden="true"><span class="wave-empty-bar"></span><span>SINTETIZANDO ONDA…</span></div>
+        </div>
+        <div class="player-foot">
+          <dl class="track-stats">
+            <div><dt>TONO</dt><dd id="stat-key">D MENOR</dd></div>
+            <div><dt>BPM</dt><dd id="stat-bpm">124 BPM</dd></div>
+            <div><dt>COMPASES</dt><dd id="stat-bars">08 COMPASES</dd></div>
+            <div><dt>DURACIÓN</dt><dd id="stat-duration">16.2 S</dd></div>
+            <div><dt>FORMATO</dt><dd>44.1 KHZ · 16 BIT · ESTÉREO</dd></div>
+          </dl>
+          <p class="player-tip"><kbd>ESPACIO</kbd> REPRODUCIR / PAUSAR <span>·</span> CLIC EN LA ONDA PARA SALTAR</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-foot"><span>© 2026 8PIGS — SINTETIZADO EN TU NAVEGADOR</span>
+    <span>JERSEY 10 × HELIX MONO · SIN MUESTRAS · SIN SERVIDORES</span></footer>
+</body>
+</html>
