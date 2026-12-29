@@ -10,7 +10,7 @@ export function getScale(id) {
 export function buildSongContext(song, channels) {
   const scale = getScale(song.scale);
   const rootPc = Math.max(0, KEYS.indexOf(song.key));
-  const signature = `${song.key}:${song.scale}:${song.bars}:${channels.map((c) => c.seed).join('|')}`;
+  const signature = `${song.key}:${song.scale}:${song.bars}`;
   const progression = buildProgression({
     rootPc,
     intervals: scale.intervals,
