@@ -1,0 +1,45 @@
+.instruments-body { display: flex; flex-direction: column; gap: clamp(18px, 2.2vw, 26px); }
+.instruments-body[hidden] { display: none; }
+.panel-channels.is-collapsed .panel-head { margin-bottom: 0; }
+.collapse-btn .icon { transition: transform 0.2s var(--ease); }
+.collapse-btn.is-collapsed .icon { transform: rotate(-90deg); }
+
+.player-block { --panel-accent: var(--cyan); }
+.panel-patterns .player-block { margin-top: 14px; }
+.sub-head { align-items: center; }
+.sub-title { font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 0.9; letter-spacing: 0.015em; }
+.transport-full { grid-template-columns: auto minmax(170px, 0.85fr) auto; }
+
+.patterns-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; padding: 10px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+.reps-control { display: inline-flex; align-items: center; gap: 10px; font-size: 9px; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); }
+.reps-control input { width: 62px; height: 34px; padding: 0 6px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--paper); font-family: var(--font-display); font-size: 1.7rem; line-height: 1; text-align: center; -moz-appearance: textfield; appearance: textfield; }
+.reps-control input::-webkit-inner-spin-button, .reps-control input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.reps-control input:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.patterns-note { margin-left: auto; font-size: 8px; letter-spacing: 0.14em; color: var(--dim); text-align: right; }
+
+.pattern-grid-wrap { overflow-x: auto; border-bottom: 1px solid var(--line); background: #040405; }
+.pattern-grid { --cols: 4; display: flex; flex-direction: column; min-width: calc(122px + var(--cols) * 46px); }
+.pattern-row { display: grid; grid-template-columns: minmax(122px, 1.2fr) repeat(var(--cols), minmax(46px, 1fr)); border-bottom: 1px solid var(--line); }
+.pattern-row:last-child { border-bottom: 0; }
+.pattern-row-head { background: var(--surface); }
+.pattern-label { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 12px; border-right: 1px solid var(--line); font-size: 9px; font-weight: 600; letter-spacing: 0.12em; color: var(--soft); }
+.pattern-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: var(--ch); box-shadow: 0 0 8px color-mix(in srgb, var(--ch) 55%, transparent); }
+.pattern-corner { font-size: 8px; font-weight: 500; letter-spacing: 0.18em; color: var(--dim); }
+.pattern-col-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 2px; border-right: 1px solid var(--line); font-family: var(--font-display); font-size: 1.2rem; line-height: 1; color: var(--paper); }
+.pattern-col-head small { font-family: var(--font-mono); font-size: 7px; letter-spacing: 0.06em; color: var(--dim); }
+.pattern-row > :last-child { border-right: 0; }
+.pat-cell { display: grid; place-items: center; min-height: 36px; border-right: 1px solid var(--line); background: transparent; transition: background 0.15s; }
+.pat-cell:hover { background: rgba(255, 255, 255, 0.055); }
+.pat-cell:focus-visible { outline-offset: -3px; }
+.pat-mark { width: 12px; height: 12px; border: 1px solid var(--line-strong); transform: rotate(45deg); transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+.pat-cell:hover .pat-mark { border-color: var(--ch); }
+.pat-cell.is-on .pat-mark { border-color: var(--ch); background: var(--ch); box-shadow: 0 0 10px color-mix(in srgb, var(--ch) 60%, transparent); transform: rotate(45deg) scale(1.08); }
+
+.json-status { min-width: 0; font-size: 9px; font-weight: 600; letter-spacing: 0.12em; color: var(--muted); white-space: nowrap; }
+.json-status[data-state="ready"] { color: var(--green); }
+.json-status[data-state="error"] { color: var(--red); }
+.json-body { display: flex; flex-direction: column; gap: 7px; }
+.json-editor { display: block; width: 100%; min-height: 260px; padding: 12px 14px; border: 1px solid var(--line); background: #040405; color: var(--paper); font-family: var(--font-mono); font-size: 11px; line-height: 1.55; tab-size: 2; resize: vertical; }
+.json-editor:hover { border-color: var(--line-strong); }
+.json-editor:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.json-hint { font-size: 8px; letter-spacing: 0.14em; color: var(--dim); }

@@ -1,14 +1,18 @@
-import { downloadBlob, encodeWav, wavFilename } from './audio/wav.js';
 import { randomizeSong, rerollAll, rerollChannel, saveState } from './state.js';
 import { debounce } from './utils/format.js';
 import { updateDetails } from './ui/details.js';
 import { updateChannelSeed, updateChannelUser } from './ui/channels.js';
-import { syncLoop } from './ui/playerPanel.js';
+import { createPlaybackActions } from './playbackActions.js';
+import { createStructureActions } from './structureActions.js';
+import { createJsonActions } from './jsonActions.js';
 
 export function createActions(app) {
   const persist = debounce(() => saveState(app.state), 240);
-  const scheduleRender = debounce(() => app.render(), 110);
+  const renderBase = debounce(() => app.render(), 110);
+  const renderFull = debounce(() => app.renderFull(), 110);
   const resize = debounce(() => app.onResize?.(), 130);
+  const scheduleRender = () => { renderBase(); renderFull(); };
+  const scheduleFullRender = () => renderFull();
 
   function songChange(patch) {
     let changed = false;
@@ -36,18 +40,18 @@ export function createActions(app) {
     scheduleRender();
   }
 
-  function newVariation() {
-    rerollAll(app.state);
-    updateChannelsTwitchLabels();
-    persist();
-    scheduleRender();
-  }
-
   function updateChannelsTwitchLabels() {
     app.state.channels.forEach((channel) => {
       updateChannelSeed(app.ui.channels, channel.id, channel.seed);
       updateChannelUser(app.ui.channels, channel.id, channel.twitchUser, app.state.twitch.enabled);
     });
+  }
+
+  function newVariation() {
+    rerollAll(app.state);
+    updateChannelsTwitchLabels();
+    persist();
+    scheduleRender();
   }
 
   function rerollChannelSeed(id) {
@@ -59,42 +63,11 @@ export function createActions(app) {
     scheduleRender();
   }
 
-  function loopToggle() {
-    const { state, player } = app;
-    state.loop = !state.loop;
-    player.setLoop(state.loop);
-    syncLoop(document, state.loop);
-    persist();
-  }
-
-  function masterVolume(value) {
-    app.state.masterVolume = value;
-    app.player.setVolume(value);
-    persist();
-  }
-
-  function seek(ratio) {
-    if (!app.current) return;
-    app.player.seek(ratio * app.current.duration);
-    app.handleTick();
-  }
-
-  function playToggle() {
-    if (app.current) app.player.toggle();
-  }
-
-  function download() {
-    if (!app.current) return;
-    downloadBlob(encodeWav(app.current.buffer), wavFilename(app.state.song));
-  }
-
-  function keydown(event) {
-    if (event.code !== 'Space' || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-    const target = event.target;
-    if (target instanceof Element && target.closest('input, select, textarea, button, a, [contenteditable="true"]')) return;
-    event.preventDefault();
-    playToggle();
-  }
-
-  return { songChange, mixChange, newSong, newVariation, rerollChannelSeed, loopToggle, masterVolume, seek, playToggle, download, keydown, resize, persist, scheduleRender };
+  const playback = createPlaybackActions(app, persist);
+  const structure = createStructureActions(app, { persist, scheduleFullRender });
+  const json = createJsonActions(app, { persist, scheduleRender });
+  return {
+    songChange, mixChange, newSong, newVariation, rerollChannelSeed, resize, persist, scheduleRender, scheduleFullRender,
+    ...playback, ...structure, ...json,
+  };
 }

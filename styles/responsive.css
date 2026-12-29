@@ -23,6 +23,7 @@
   .panel-head { flex-wrap: wrap; align-items: flex-start; gap: 10px; }
   .panel-note { display: none; }
   .panel-tools { width: 100%; justify-content: space-between; }
+  .patterns-note { width: 100%; margin-left: 0; text-align: left; }
   .site-foot { flex-direction: column; gap: 4px; }
   .site-foot span:last-child { text-align: left; }
 }

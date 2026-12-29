@@ -32,9 +32,10 @@ export function encodeWav(buffer) {
   return new Blob([view.buffer], { type: 'audio/wav' });
 }
 
-export function wavFilename(song) {
+export function wavFilename(song, patternCount = 0) {
   const key = song.key.replace('#', 's');
-  return `8pigs_${key}_${song.scale}_${song.bpm}bpm_${song.bars}bars.wav`;
+  const suffix = patternCount > 0 ? `_x${patternCount}` : '';
+  return `8pigs_${key}_${song.scale}_${song.bpm}bpm_${song.bars}bars${suffix}.wav`;
 }
 
 export function downloadBlob(blob, filename) {

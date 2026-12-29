@@ -1,5 +1,6 @@
 import { BARS_OPTIONS, BPM_RANGE, DEFAULTS, KEYS, SCALES } from './config.js';
 import instruments from './instruments/index.js';
+import { sanitizePatterns } from './music/patterns.js';
 import { randomSeed } from './music/rng.js';
 import { loadSavedState, saveState } from './storage.js';
 
@@ -21,6 +22,9 @@ export function createState() {
     }),
     masterVolume: saved?.masterVolume ?? DEFAULTS.masterVolume,
     loop: saved?.loop ?? DEFAULTS.loop,
+    fullLoop: saved?.fullLoop ?? false,
+    instrumentsCollapsed: saved?.instrumentsCollapsed ?? false,
+    patterns: sanitizePatterns(saved?.patterns),
     twitch: saved?.twitch ?? { enabled: false, users: [] },
   };
 }

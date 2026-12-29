@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>8PIGS — Generador de música 8-bit</title><meta name="description" content="8PIGS: generador procedural de música chiptune 8-bit. Siete canales, semillas por instrumento, Web Audio y descarga WAV. Todo en tu navegador.">
+  <title>8PIGS — Generador de música 8-bit</title><meta name="description" content="8PIGS: generador procedural de música chiptune 8-bit. Siete canales, semillas por instrumento, patrones de canción, Web Audio y descarga WAV. Todo en tu navegador.">
   <meta name="theme-color" content="#000000"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles/base.css"><link rel="stylesheet" href="styles/controls.css"><link rel="stylesheet" href="styles/layout.css"><link rel="stylesheet" href="styles/details.css">
-  <link rel="stylesheet" href="styles/twitch.css"><link rel="stylesheet" href="styles/channels.css"><link rel="stylesheet" href="styles/player.css"><link rel="stylesheet" href="styles/animations.css"><link rel="stylesheet" href="styles/responsive.css">
+  <link rel="stylesheet" href="styles/base.css"><link rel="stylesheet" href="styles/controls.css"><link rel="stylesheet" href="styles/layout.css"><link rel="stylesheet" href="styles/details.css"><link rel="stylesheet" href="styles/twitch.css">
+  <link rel="stylesheet" href="styles/channels.css"><link rel="stylesheet" href="styles/player.css"><link rel="stylesheet" href="styles/patterns.css"><link rel="stylesheet" href="styles/animations.css"><link rel="stylesheet" href="styles/responsive.css">
   <script type="module" src="src/main.js"></script>
 </head>
 <body id="top">
@@ -19,78 +19,78 @@
       <section class="panel panel-details" id="panel-details" aria-labelledby="details-heading">
         <header class="panel-head">
           <div class="panel-heading"><span class="panel-num" aria-hidden="true">01</span><div class="panel-titles"><h2 class="panel-title" id="details-heading">DETALLES DE LA CANCIÓN</h2><p class="panel-kicker">SONG PARAMETERS</p></div></div>
-          <div class="panel-tools">
-            <button class="btn btn-primary" id="new-song-btn" type="button"><span class="icon" data-icon="reroll" aria-hidden="true"></span><span>NUEVA CANCIÓN</span></button>
-            <button class="btn btn-ghost" id="new-variation-btn" type="button"><span class="icon" data-icon="reroll" aria-hidden="true"></span><span>NUEVA VARIACIÓN</span></button>
-          </div>
+          <div class="panel-tools"><button class="btn btn-primary" id="new-song-btn" type="button"><span class="icon" data-icon="reroll" aria-hidden="true"></span><span>NUEVA CANCIÓN</span></button><button class="btn btn-ghost" id="new-variation-btn" type="button"><span class="icon" data-icon="reroll" aria-hidden="true"></span><span>NUEVA VARIACIÓN</span></button></div>
         </header>
         <div class="details-grid" id="details-controls"></div>
       </section>
       <section class="panel panel-twitch" id="panel-twitch" aria-labelledby="twitch-heading">
         <header class="panel-head">
           <div class="panel-heading"><span class="panel-num" aria-hidden="true">02</span><div class="panel-titles"><h2 class="panel-title" id="twitch-heading">SEMILLAS DE TWITCH</h2><p class="panel-kicker">CHAT → SEEDS</p></div></div>
-          <div class="panel-tools">
-            <span class="status-chip" id="twitch-status" data-state="idle" role="status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i><span id="twitch-status-text">DESACTIVADO</span></span>
-            <label class="twitch-switch" for="twitch-toggle"><input id="twitch-toggle" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span>ACTIVAR</span></label>
-          </div>
+          <div class="panel-tools"><span class="status-chip" id="twitch-status" data-state="idle" role="status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i><span id="twitch-status-text">DESACTIVADO</span></span><label class="twitch-switch" for="twitch-toggle"><input id="twitch-toggle" type="checkbox"><span class="switch-track" aria-hidden="true"></span><span>ACTIVAR</span></label></div>
         </header>
         <div class="twitch-body" id="twitch-body" hidden>
-          <div class="twitch-bar">
-            <button class="btn btn-rec" id="twitch-rec-btn" type="button" aria-pressed="false"><span data-rec-label>🔴 REC</span></button>
-            <span class="twitch-live" id="twitch-live" aria-live="polite"></span>
-            <span class="twitch-hint" id="twitch-hint">ARRASTRA UN USUARIO HASTA UN CANAL DE INSTRUMENTO</span>
-          </div>
+          <div class="twitch-bar"><button class="btn btn-rec" id="twitch-rec-btn" type="button" aria-pressed="false"><span data-rec-label>🔴 REC</span></button><span class="twitch-live" id="twitch-live" aria-live="polite"></span><span class="twitch-hint" id="twitch-hint">ARRASTRA UN USUARIO HASTA UN CANAL DE INSTRUMENTO</span></div>
           <div class="twitch-users" id="twitch-users"></div>
         </div>
       </section>
       <section class="panel panel-channels" id="panel-channels" aria-labelledby="channels-heading">
         <header class="panel-head">
-          <div class="panel-heading"><span class="panel-num" aria-hidden="true">03</span><div class="panel-titles"><h2 class="panel-title" id="channels-heading">CANALES / INSTRUMENTOS</h2><p class="panel-kicker">INSTRUMENTS &amp; SEEDS</p></div></div>
-          <p class="panel-note">7 CANALES · UNA SEMILLA POR PATRÓN</p>
+          <div class="panel-heading"><span class="panel-num" aria-hidden="true">03</span><div class="panel-titles"><h2 class="panel-title" id="channels-heading">INSTRUMENTOS</h2><p class="panel-kicker">CHANNELS · PLAYBACK · EXPORT</p></div></div>
+          <div class="panel-tools"><p class="panel-note">7 CANALES · UNA SEMILLA POR PATRÓN</p><button class="btn btn-ghost collapse-btn" id="instruments-toggle" type="button" aria-expanded="true" aria-controls="instruments-body"><span class="icon" data-icon="chevron" aria-hidden="true"></span><span data-collapse-label>COLAPSAR</span></button></div>
         </header>
-        <div class="channel-list" id="channel-list"></div>
+        <div class="instruments-body" id="instruments-body">
+          <div class="channel-list" id="channel-list"></div>
+          <section class="player-block" id="player-panel" aria-labelledby="player-title">
+            <header class="panel-head sub-head">
+              <div class="panel-heading"><div class="panel-titles"><h3 class="sub-title" id="player-title">ONDA DE REPRODUCCIÓN</h3><p class="panel-kicker">PLAYBACK &amp; EXPORT · ONDA BASE</p></div></div>
+              <div class="panel-tools"><span class="status-chip" id="render-status" data-state="rendering" role="status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i><span id="render-status-text">SINTETIZANDO</span></span><button class="btn btn-download" id="download-btn" type="button" disabled><span class="icon" data-icon="download" aria-hidden="true"></span><span>DESCARGAR .WAV</span></button></div>
+            </header>
+            <div class="transport">
+              <button class="play-btn" id="play-btn" type="button" aria-label="Reproducir" disabled><span class="icon icon-play" data-icon="play" aria-hidden="true"></span><span class="icon icon-pause" data-icon="pause" aria-hidden="true"></span></button>
+              <div class="transport-block time-block"><span class="transport-label">TIEMPO</span><div class="time-display"><span id="time-current">00:00.00</span><span class="time-sep">/</span><span id="time-total">00:00.00</span></div></div>
+              <div class="transport-block loop-block"><span class="transport-label">BUCLE</span><button class="toggle-btn" id="loop-btn" type="button" aria-pressed="false"><span class="icon" data-icon="loop" aria-hidden="true"></span><span>LOOP</span></button></div>
+              <div class="transport-block master-block"><label class="transport-label" for="master-volume">VOLUMEN GENERAL <output id="master-out" for="master-volume">80%</output></label><input class="range range-master" id="master-volume" type="range" min="0" max="100" step="1" value="80" style="--val:80%"></div>
+            </div>
+            <div class="wave-shell"><canvas class="waveform" id="waveform" role="img" aria-label="Onda de la canción. Haz clic para mover la reproducción."></canvas><div class="wave-empty" id="wave-empty" aria-hidden="true"><span class="wave-empty-bar"></span><span>SINTETIZANDO ONDA…</span></div></div>
+            <div class="player-foot">
+              <dl class="track-stats"><div><dt>TONO</dt><dd id="stat-key">D MENOR</dd></div><div><dt>BPM</dt><dd id="stat-bpm">124 BPM</dd></div><div><dt>COMPASES</dt><dd id="stat-bars">08 COMPASES</dd></div><div><dt>DURACIÓN</dt><dd id="stat-duration">16.2 S</dd></div><div><dt>FORMATO</dt><dd>44.1 KHZ · 16 BIT · ESTÉREO</dd></div></dl>
+              <p class="player-tip"><kbd>ESPACIO</kbd> REPRODUCIR / PAUSAR <span>·</span> CLIC EN LA ONDA PARA SALTAR</p>
+            </div>
+          </section>
+        </div>
       </section>
-      <section class="panel panel-player" id="player-panel" aria-labelledby="player-title">
+      <section class="panel panel-patterns" id="panel-patterns" aria-labelledby="patterns-heading">
         <header class="panel-head">
-          <div class="panel-heading"><span class="panel-num" aria-hidden="true">04</span><div class="panel-titles"><h2 class="panel-title" id="player-title">ONDA DE REPRODUCCIÓN</h2><p class="panel-kicker">PLAYBACK &amp; EXPORT</p></div></div>
-          <div class="panel-tools">
-            <span class="status-chip" id="render-status" data-state="rendering" role="status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i><span id="render-status-text">SINTETIZANDO</span></span>
-            <button class="btn btn-download" id="download-btn" type="button" disabled><span class="icon" data-icon="download" aria-hidden="true"></span><span>DESCARGAR .WAV</span></button>
-          </div>
+          <div class="panel-heading"><span class="panel-num" aria-hidden="true">04</span><div class="panel-titles"><h2 class="panel-title" id="patterns-heading">PATRONES</h2><p class="panel-kicker">SONG STRUCTURE · FULL PLAYBACK</p></div></div>
+          <div class="panel-tools"><span class="status-chip" id="full-render-status" data-state="rendering" role="status" aria-live="polite"><i class="status-dot" aria-hidden="true"></i><span id="full-render-status-text">SINTETIZANDO</span></span><button class="btn btn-download" id="full-download-btn" type="button" disabled><span class="icon" data-icon="download" aria-hidden="true"></span><span>DESCARGAR .WAV</span></button></div>
         </header>
-        <div class="transport">
-          <button class="play-btn" id="play-btn" type="button" aria-label="Reproducir" disabled><span class="icon icon-play" data-icon="play" aria-hidden="true"></span><span class="icon icon-pause" data-icon="pause" aria-hidden="true"></span></button>
-          <div class="transport-block time-block">
-            <span class="transport-label">TIEMPO</span>
-            <div class="time-display"><span id="time-current">00:00.00</span><span class="time-sep">/</span><span id="time-total">00:00.00</span></div>
-          </div>
-          <div class="transport-block loop-block">
-            <span class="transport-label">BUCLE</span>
-            <button class="toggle-btn" id="loop-btn" type="button" aria-pressed="false"><span class="icon" data-icon="loop" aria-hidden="true"></span><span>LOOP</span></button>
-          </div>
-          <div class="transport-block master-block">
-            <label class="transport-label" for="master-volume">VOLUMEN GENERAL <output id="master-out" for="master-volume">80%</output></label>
-            <input class="range range-master" id="master-volume" type="range" min="0" max="100" step="1" value="80" style="--val:80%">
-          </div>
+        <div class="patterns-toolbar">
+          <label class="reps-control" for="pattern-count"><span>REPETICIONES</span><input id="pattern-count" type="number" min="1" max="16" step="1" value="4"></label><span class="patterns-note">CADA PATRÓN REPITE LA ONDA BASE · ELIGE QUÉ INSTRUMENTOS SUENAN</span><button class="btn btn-ghost" id="randomize-patterns-btn" type="button"><span class="icon" data-icon="dice" aria-hidden="true"></span><span>ALEATORIZAR</span></button>
         </div>
-        <div class="wave-shell">
-          <canvas class="waveform" id="waveform" role="img" aria-label="Onda de la canción. Haz clic para mover la reproducción."></canvas>
-          <div class="wave-empty" id="wave-empty" aria-hidden="true"><span class="wave-empty-bar"></span><span>SINTETIZANDO ONDA…</span></div>
-        </div>
-        <div class="player-foot">
-          <dl class="track-stats">
-            <div><dt>TONO</dt><dd id="stat-key">D MENOR</dd></div>
-            <div><dt>BPM</dt><dd id="stat-bpm">124 BPM</dd></div>
-            <div><dt>COMPASES</dt><dd id="stat-bars">08 COMPASES</dd></div>
-            <div><dt>DURACIÓN</dt><dd id="stat-duration">16.2 S</dd></div>
-            <div><dt>FORMATO</dt><dd>44.1 KHZ · 16 BIT · ESTÉREO</dd></div>
-          </dl>
-          <p class="player-tip"><kbd>ESPACIO</kbd> REPRODUCIR / PAUSAR <span>·</span> CLIC EN LA ONDA PARA SALTAR</p>
-        </div>
+        <div class="pattern-grid-wrap"><div class="pattern-grid" id="pattern-grid" aria-label="Instrumentos por patrón"></div></div>
+        <section class="player-block" id="full-player" aria-labelledby="full-player-title">
+          <header class="panel-head sub-head"><div class="panel-heading"><div class="panel-titles"><h3 class="sub-title" id="full-player-title">CANCIÓN COMPLETA</h3><p class="panel-kicker">FULL SONG · PLAYBACK &amp; EXPORT</p></div></div></header>
+          <div class="transport transport-full">
+            <button class="play-btn" id="full-play-btn" type="button" aria-label="Reproducir canción completa" disabled><span class="icon icon-play" data-icon="play" aria-hidden="true"></span><span class="icon icon-pause" data-icon="pause" aria-hidden="true"></span></button>
+            <div class="transport-block time-block"><span class="transport-label">TIEMPO</span><div class="time-display"><span id="full-time-current">00:00.00</span><span class="time-sep">/</span><span id="full-time-total">00:00.00</span></div></div>
+            <div class="transport-block loop-block"><span class="transport-label">BUCLE</span><button class="toggle-btn" id="full-loop-btn" type="button" aria-pressed="false"><span class="icon" data-icon="loop" aria-hidden="true"></span><span>LOOP</span></button></div>
+          </div>
+          <div class="wave-shell"><canvas class="waveform" id="full-waveform" role="img" aria-label="Onda de la canción completa. Haz clic para mover la reproducción."></canvas><div class="wave-empty" id="full-wave-empty" aria-hidden="true"><span class="wave-empty-bar"></span><span>SINTETIZANDO CANCIÓN COMPLETA…</span></div></div>
+          <div class="player-foot">
+            <dl class="track-stats"><div><dt>PATRONES</dt><dd id="full-stat-patterns">04 PATRONES</dd></div><div><dt>DURACIÓN</dt><dd id="full-stat-duration">00.0 S</dd></div><div><dt>FORMATO</dt><dd>44.1 KHZ · 16 BIT · ESTÉREO</dd></div></dl>
+            <p class="player-tip">CADA PATRÓN REPITE LA ONDA BASE CON SUS INSTRUMENTOS ACTIVOS</p>
+          </div>
+        </section>
+      </section>
+      <section class="panel panel-json" id="panel-json" aria-labelledby="json-heading">
+        <header class="panel-head">
+          <div class="panel-heading"><span class="panel-num" aria-hidden="true">05</span><div class="panel-titles"><h2 class="panel-title" id="json-heading">CONFIGURACIÓN JSON</h2><p class="panel-kicker">EXPORT · IMPORT · REBUILD</p></div></div>
+          <div class="panel-tools"><span class="json-status" id="json-status" role="status" aria-live="polite"></span><button class="btn btn-ghost" id="json-copy-btn" type="button"><span class="icon" data-icon="copy" aria-hidden="true"></span><span>COPIAR</span></button><button class="btn btn-primary" id="json-apply-btn" type="button"><span class="icon" data-icon="check" aria-hidden="true"></span><span>APLICAR</span></button></div>
+        </header>
+        <div class="json-body"><label class="sr-only" for="json-config">Configuración JSON de la canción</label><textarea class="json-editor" id="json-config" spellcheck="false" autocomplete="off"></textarea><p class="json-hint">COPIA O PEGA AQUÍ LA CONFIGURACIÓN · PULSA APLICAR PARA RECONSTRUIR LA CANCIÓN</p></div>
       </section>
     </div>
   </main>
-  <footer class="site-foot"><span>© 2026 8PIGS — SINTETIZADO EN TU NAVEGADOR</span>
-    <span>JERSEY 10 × HELIX MONO · SIN MUESTRAS · SIN SERVIDORES</span></footer>
+  <footer class="site-foot"><span>© 2026 8PIGS — SINTETIZADO EN TU NAVEGADOR</span><span>JERSEY 10 × HELIX MONO · SIN MUESTRAS · SIN SERVIDORES</span></footer>
 </body>
 </html>

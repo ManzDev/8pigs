@@ -6,6 +6,8 @@ export const DEFAULTS = {
 
 export const BPM_RANGE = { min: 60, max: 200 };
 export const BARS_OPTIONS = [4, 8, 16];
+export const PATTERN_RANGE = { min: 1, max: 16, default: 4 };
+export const CHANNEL_IDS = ['drums', 'bass', 'hihat', 'synth', 'pad', 'lead', 'vocals'];
 export const KEYS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 
 export const SCALES = [

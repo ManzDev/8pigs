@@ -1,4 +1,5 @@
 import { BARS_OPTIONS, BPM_RANGE, DEFAULTS, KEYS, SCALES, STORAGE_KEY } from './config.js';
+import { sanitizePatterns } from './music/patterns.js';
 import { seedFromMessages } from './twitch/recorder.js';
 import { clamp } from './utils/format.js';
 
@@ -54,6 +55,9 @@ export function loadSavedState() {
       channels,
       masterVolume: Number.isFinite(master) ? clamp(master, 0, 1) : DEFAULTS.masterVolume,
       loop: Boolean(raw.loop),
+      fullLoop: Boolean(raw.fullLoop),
+      instrumentsCollapsed: Boolean(raw.instrumentsCollapsed),
+      patterns: sanitizePatterns(raw.patterns),
       twitch: sanitizeTwitch(raw.twitch),
     };
   } catch {
