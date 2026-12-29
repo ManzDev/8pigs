@@ -25,7 +25,7 @@ El estado (parámetros, semillas, volúmenes, mute, loop, volumen general, panel
 
 - `src/music/theory.js` construye la progresión de acordes a partir de la escala y la tonalidad.
 - `src/music/song.js` crea el contexto de la canción y pasa a cada instrumento su propio generador pseudoaleatorio derivado de su semilla. La progresión es compartida, así que todos los canales van a la misma armonía.
-- Cada instrumento de `src/instruments/` genera sus eventos (nota, tiempo, duración, velocity) y también los sintetiza con nodos Web Audio.
+- Cada instrumento de `src/instruments/` usa su semilla para variar patrones rítmicos, registro, contorno melódico, voicing y timbre, además de generar y sintetizar sus eventos (nota, tiempo, duración, velocity).
 - `lead` y `vocals` se alternan por bloques de 4 compases: el lead hace llamada/respuesta en los compases 1 y 4, y la voz canta en los compases 2 y 3.
 - `src/audio/engine.js` renderiza la mezcla completa con `OfflineAudioContext`, un compresor suave y el volumen/mute de cada canal. El volumen general solo afecta a la reproducción en vivo.
 - `src/audio/wav.js` codifica el `AudioBuffer` resultante como WAV PCM de 16 bits.

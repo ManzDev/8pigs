@@ -1,5 +1,5 @@
 import { chordDegreesInRange, degreePc, nearestDegree, pitchClass } from './theory.js';
-import { pick } from './rng.js';
+import { pick, chance } from './rng.js';
 
 export function chordCandidates(ctx, chord, min, max) {
   const cands = chordDegreesInRange(ctx.rootPc, ctx.intervals, chord.pcs, min, max);
@@ -14,10 +14,13 @@ export function snapDegree(ctx, chord, prev, min, max, rng, driftProbability = 0
   return nearestDegree(cands, prev + drift);
 }
 
-export function stepDegree(prev, min, max, rng) {
-  const extras = rng() < 0.12 ? pick(rng, [-2, 2]) : 0;
-  let next = prev + pick(rng, [-2, -1, -1, 1, 1, 2]) + extras;
-  next = Math.max(min, Math.min(max, next));
+export function stepDegree(prev, min, max, rng, options = {}) {
+  const { leap = 0.12, bias = 0 } = options;
+  const moves = [-2, -1, -1, 1, 1, 2];
+  if (chance(rng, leap)) moves.push(-4, -3, 3, 4);
+  let move = pick(rng, moves);
+  if (bias && chance(rng, Math.abs(bias))) move = bias > 0 ? Math.abs(move) : -Math.abs(move);
+  let next = Math.max(min, Math.min(max, prev + move));
   if (next === prev) next = prev + (prev < max ? 1 : -1);
   return next;
 }

@@ -21,6 +21,7 @@ export function createRng(seed) {
 
 export const pick = (rng, list) => list[Math.floor(rng() * list.length)];
 export const chance = (rng, probability) => rng() < probability;
+export const randInt = (rng, min, max) => min + Math.floor(rng() * (max - min + 1));
 
 export function randomSeed() {
   const bytes = new Uint8Array(3);
