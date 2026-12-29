@@ -9,25 +9,14 @@
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 
-@keyframes title-in {
-  from { opacity: 0; transform: translateY(26px); }
-  to { opacity: 1; transform: none; }
-}
-
-.hero-top, .hero-title, .track-card, .hero-bottom, .panel {
-  animation: rise 0.7s var(--ease) both;
-}
-.hero-title { animation-name: title-in; animation-duration: 0.85s; }
-.hero-top { animation-delay: 0.04s; }
-.track-card { animation-delay: 0.1s; }
-.hero-bottom { animation-delay: 0.16s; }
-#panel-details { animation-delay: 0.2s; }
-#panel-channels { animation-delay: 0.26s; }
-#player-panel { animation-delay: 0.32s; }
+.panel { animation: rise 0.5s var(--ease) both; }
+#panel-details { animation-delay: 0.04s; }
+#panel-channels { animation-delay: 0.1s; }
+#player-panel { animation-delay: 0.16s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

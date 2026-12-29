@@ -18,5 +18,4 @@ export const SCALES = [
 ];
 
 export const SAMPLE_RATE = 44100;
-export const TAIL_SECONDS = 0.75;
 export const STORAGE_KEY = '8pigs:v1';

@@ -1,4 +1,4 @@
-import { DEFAULTS } from './config.js';
+import { BARS_OPTIONS, BPM_RANGE, DEFAULTS, KEYS, SCALES } from './config.js';
 import instruments from './instruments/index.js';
 import { randomSeed } from './music/rng.js';
 import { loadSavedState, saveState } from './storage.js';
@@ -27,6 +27,23 @@ export function rerollAll(state) {
   state.channels.forEach((channel) => {
     channel.seed = randomSeed();
   });
+}
+
+function pickOther(values, current) {
+  const pool = values.filter((value) => value !== current);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+export function randomizeSong(state) {
+  const { song } = state;
+  const bpmPool = [];
+  for (let bpm = BPM_RANGE.min; bpm <= BPM_RANGE.max; bpm++) {
+    if (bpm !== song.bpm) bpmPool.push(bpm);
+  }
+  song.bpm = pickOther(bpmPool, song.bpm);
+  song.key = pickOther(KEYS, song.key);
+  song.scale = pickOther(SCALES.map((scale) => scale.id), song.scale);
+  song.bars = pickOther(BARS_OPTIONS, song.bars);
 }
 
 export function rerollChannel(state, id) {

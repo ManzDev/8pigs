@@ -12,38 +12,17 @@
   <div class="bg-grid" aria-hidden="true"></div>
   <a class="skip-link" href="#panel-details">Saltar a los controles</a>
   <header class="site-head">
-    <a class="brand" href="#top" aria-label="8PIGS, inicio"><span class="brand-glyph" aria-hidden="true">8</span><span class="brand-word">8PIGS</span><span class="brand-tag">CHIPTUNE LAB</span></a><div class="head-meta" aria-hidden="true"><span class="head-signal"><i></i>AUDIO ENGINE ONLINE</span><span>EST. 2026</span></div>
-    <button class="btn btn-ghost btn-new" id="new-song-btn" type="button"><span class="icon" data-icon="reroll" aria-hidden="true"></span><span>NUEVA CANCIÓN</span></button></header>
+    <a class="brand" href="#top" aria-label="8PIGS, inicio"><span class="brand-glyph" aria-hidden="true">8</span><span class="brand-word">8PIGS</span><span class="brand-tag">CHIPTUNE LAB</span></a></header>
   <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-top"><span class="eyebrow"><i class="eyebrow-mark" aria-hidden="true"></i>GENERADOR DE MÚSICA 8-BIT</span>
-        <span class="eyebrow eyebrow-muted">WEB AUDIO API · 100% CLIENT-SIDE</span></div>
-      <div class="hero-main">
-        <h1 class="hero-title" id="hero-title"><span class="hero-eight">8</span><span class="hero-pigs">PIGS</span></h1>
-        <aside class="track-card" aria-label="Resumen de la pista actual">
-          <div class="track-card-head"><span>PISTA ACTUAL</span><span class="live"><i aria-hidden="true"></i>EN DIRECTO</span></div>
-          <div class="track-card-body">
-            <div class="track-card-main"><span class="track-key" id="hero-key">D</span><span class="track-scale" id="hero-scale">MENOR</span></div>
-            <dl class="track-facts">
-              <div><dt>BPM</dt><dd id="hero-bpm">124</dd></div>
-              <div><dt>COMPASES</dt><dd id="hero-bars">08</dd></div>
-              <div><dt>CANALES</dt><dd>07</dd></div>
-              <div><dt>DURACIÓN</dt><dd id="hero-duration">16.2s</dd></div>
-            </dl>
-          </div>
-        </aside>
-      </div>
-      <div class="hero-bottom"><p class="hero-lead">OCHO BITS.<br>SIETE CANALES.<br><em>CERO SERVIDORES.</em></p>
-        <div class="hero-copy">
-          <p class="hero-desc">Ajusta tempo, tonalidad, escala y compases. Cambia una semilla para reescribir un instrumento. Pulsa play y deja que el motor Web Audio lo sintetice todo, muestra a muestra, en tu navegador.</p>
-          <div class="spectrum" aria-hidden="true"><i style="--c:var(--red)"></i><i style="--c:var(--orange)"></i><i style="--c:var(--yellow)"></i><i style="--c:var(--green)"></i><i style="--c:var(--cyan)"></i><i style="--c:var(--blue)"></i><i style="--c:var(--pink)"></i></div>
-        </div></div>
-    </section>
+    <h1 class="sr-only">8PIGS — Generador de música 8-bit</h1>
     <div class="panels">
       <section class="panel panel-details" id="panel-details" aria-labelledby="details-heading">
         <header class="panel-head">
           <div class="panel-heading"><span class="panel-num" aria-hidden="true">01</span><div class="panel-titles"><h2 class="panel-title" id="details-heading">DETALLES DE LA CANCIÓN</h2><p class="panel-kicker">SONG PARAMETERS</p></div></div>
-          <p class="panel-note">BPM · KEY · SCALE · BARS</p>
+          <div class="panel-tools">
+            <button class="btn btn-primary" id="new-song-btn" type="button"><span class="icon" data-icon="reroll" aria-hidden="true"></span><span>NUEVA CANCIÓN</span></button>
+            <button class="btn btn-ghost" id="new-variation-btn" type="button"><span class="icon" data-icon="reroll" aria-hidden="true"></span><span>NUEVA VARIACIÓN</span></button>
+          </div>
         </header>
         <div class="details-grid" id="details-controls"></div>
       </section>

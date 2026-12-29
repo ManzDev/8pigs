@@ -3,7 +3,6 @@ import instruments from './instruments/index.js';
 import { renderSong } from './audio/engine.js';
 import { Player } from './audio/player.js';
 import { createActions } from './actions.js';
-import { updateHero } from './hero.js';
 import { hydrateIcons } from './utils/icons.js';
 import { renderDetails, updateDetails } from './ui/details.js';
 import { bindChannels, renderChannels, updateChannels } from './ui/channels.js';
@@ -15,14 +14,10 @@ import {
 
 const ui = {
   newSong: document.querySelector('#new-song-btn'),
+  newVariation: document.querySelector('#new-variation-btn'),
   details: document.querySelector('#details-controls'),
   channels: document.querySelector('#channel-list'),
   canvas: document.querySelector('#waveform'),
-  heroKey: document.querySelector('#hero-key'),
-  heroScale: document.querySelector('#hero-scale'),
-  heroBpm: document.querySelector('#hero-bpm'),
-  heroBars: document.querySelector('#hero-bars'),
-  heroDuration: document.querySelector('#hero-duration'),
 };
 
 const state = createState();
@@ -86,6 +81,7 @@ bindPlayerPanel(document, {
   onDownload: actions.download,
 });
 ui.newSong.addEventListener('click', actions.newSong);
+ui.newVariation.addEventListener('click', actions.newVariation);
 window.addEventListener('resize', actions.resize);
 window.addEventListener('keydown', actions.keydown);
 syncLoop(document, state.loop);
@@ -93,5 +89,4 @@ syncMaster(document, state.masterVolume);
 player.setVolume(state.masterVolume);
 player.setLoop(state.loop);
 updateDetails(ui.details, state);
-updateHero(ui, state);
 renderApp();

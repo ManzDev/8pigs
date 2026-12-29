@@ -14,9 +14,9 @@ Abre `http://localhost:8080`.
 
 ## Qué hace
 
-- **01 · Detalles de la canción**: BPM (60–200), tonalidad, escala (menor, mayor, dórica, frigia, lidia, mixolidia) y compases (4, 8 o 16). Por defecto: 124 BPM, D menor, 8 compases.
-- **02 · Canales / instrumentos**: drums, bass, hihat, synth, pad, lead y vocals. Cada canal tiene su propia semilla, botón de mute y volumen. El botón de semilla regenera solo ese instrumento; `NUEVA CANCIÓN` regenera todas.
-- **03 · Onda de reproducción**: play/pausa (también con `Espacio`), bucle, volumen general, búsqueda haciendo clic en la onda y descarga en WAV estéreo de 16 bits a 44,1 kHz.
+- **01 · Detalles de la canción**: BPM (60–200), tonalidad, escala (menor, mayor, dórica, frigia, lidia, mixolidia) y compases (4, 8 o 16). Por defecto: 124 BPM, D menor, 8 compases. `NUEVA CANCIÓN` aleatoriza esos cuatro parámetros; `NUEVA VARIACIÓN` cambia todas las semillas de canales.
+- **02 · Canales / instrumentos**: drums, bass, hihat, synth, pad, lead y vocals. Cada canal tiene su propia semilla, botón de mute y volumen. El botón de semilla regenera solo ese instrumento.
+- **03 · Onda de reproducción**: play/pausa (también con `Espacio`), bucle sin silencio final (las colas de las notas se pliegan al inicio para un loop continuo), volumen general, búsqueda haciendo clic en la onda y descarga en WAV estéreo de 16 bits a 44,1 kHz.
 
 El estado (parámetros, semillas, volúmenes, mute, loop y volumen general) se guarda en `localStorage`.
 
@@ -39,7 +39,6 @@ src/
   main.js             Orquestación de estado, render y UI
   actions.js          Manejadores de interacción
   state.js/storage.js Estado y persistencia
-  hero.js             Resumen de la pista en portada
   music/              RNG, teoría, melodía y generación de canción
   instruments/        Un módulo por instrumento + helpers de síntesis
   audio/              Motor offline, DSP, reproducción y export WAV

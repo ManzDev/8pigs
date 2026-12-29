@@ -1,10 +1,9 @@
 import { downloadBlob, encodeWav, wavFilename } from './audio/wav.js';
-import { rerollAll, rerollChannel, saveState } from './state.js';
+import { randomizeSong, rerollAll, rerollChannel, saveState } from './state.js';
 import { debounce } from './utils/format.js';
 import { updateDetails } from './ui/details.js';
 import { updateChannelSeed } from './ui/channels.js';
 import { syncLoop } from './ui/playerPanel.js';
-import { updateHero } from './hero.js';
 
 export function createActions(app) {
   const persist = debounce(() => saveState(app.state), 240);
@@ -21,7 +20,6 @@ export function createActions(app) {
     }
     if (!changed) return;
     updateDetails(app.ui.details, app.state);
-    updateHero(app.ui, app.state);
     persist();
     scheduleRender();
   }
@@ -32,6 +30,13 @@ export function createActions(app) {
   }
 
   function newSong() {
+    randomizeSong(app.state);
+    updateDetails(app.ui.details, app.state);
+    persist();
+    scheduleRender();
+  }
+
+  function newVariation() {
     rerollAll(app.state);
     persist();
     scheduleRender();
@@ -82,5 +87,5 @@ export function createActions(app) {
     playToggle();
   }
 
-  return { songChange, mixChange, newSong, rerollChannelSeed, loopToggle, masterVolume, seek, playToggle, download, keydown, resize, persist };
+  return { songChange, mixChange, newSong, newVariation, rerollChannelSeed, loopToggle, masterVolume, seek, playToggle, download, keydown, resize, persist };
 }

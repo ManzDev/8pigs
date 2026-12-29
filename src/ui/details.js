@@ -75,9 +75,19 @@ export function renderDetails(root, state, handlers) {
 }
 
 export function updateDetails(root, state) {
-  const summary = summaryOf(state.song);
+  const { song } = state;
+  const summary = summaryOf(song);
   const title = root.querySelector('[data-details-title]');
   if (!title) return;
   title.textContent = summary.title;
   root.querySelector('[data-details-meta]').textContent = summary.meta;
+  const bpmInput = root.querySelector('#bpm-input');
+  if (bpmInput && document.activeElement !== bpmInput) bpmInput.value = String(song.bpm);
+  const keySelect = root.querySelector('#key-select');
+  if (keySelect) keySelect.value = song.key;
+  const scaleSelect = root.querySelector('#scale-select');
+  if (scaleSelect) scaleSelect.value = song.scale;
+  root.querySelectorAll('input[name="bars"]').forEach((radio) => {
+    radio.checked = Number(radio.value) === song.bars;
+  });
 }
