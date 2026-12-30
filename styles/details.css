@@ -4,7 +4,7 @@
 .detail-summary::after { content: ""; position: absolute; right: -30px; bottom: -30px; width: 78px; height: 78px; border: 1px solid var(--line-strong); transform: rotate(45deg); pointer-events: none; }
 .field-label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 9px; font-weight: 500; letter-spacing: 0.16em; color: var(--soft); text-transform: uppercase; }
 .field-label span { color: var(--dim); font-weight: 400; }
-.field-note { margin-top: 6px; font-size: 8px; letter-spacing: 0.11em; color: var(--dim); }
+.field-note { margin-top: 6px; font-size: 11px; letter-spacing: 0.11em; color: var(--dim); }
 .detail-value { width: 100%; margin: 10px 0 0; padding: 0; border: 0; background: transparent; color: var(--paper); font-family: var(--font-display); font-size: clamp(2.4rem, 3.4vw, 3.2rem); line-height: 0.84; letter-spacing: 0.02em; }
 .detail-number { -moz-appearance: textfield; appearance: textfield; flex: 0 0 auto; width: 1.65em; text-align: center; }
 .detail-number::-webkit-inner-spin-button, .detail-number::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }

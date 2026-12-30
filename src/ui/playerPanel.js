@@ -3,6 +3,7 @@ import { clamp, formatTime, pad2 } from '../utils/format.js';
 const q = (root, selector) => root.querySelector(selector);
 
 export function bindPlayerPanel(root, handlers) {
+  q(root, '#restart-btn').addEventListener('click', () => handlers.onRestart());
   q(root, '#play-btn').addEventListener('click', () => handlers.onPlayToggle());
   q(root, '#loop-btn').addEventListener('click', () => handlers.onLoopToggle());
   q(root, '#download-btn').addEventListener('click', () => handlers.onDownload());
@@ -47,6 +48,7 @@ export function setRenderStatus(root, status, label) {
 
 export function setReadyUI(root, { duration, loop, volume, renderMs }) {
   q(root, '#play-btn').disabled = false;
+  q(root, '#restart-btn').disabled = false;
   q(root, '#download-btn').disabled = false;
   q(root, '#time-total').textContent = formatTime(duration);
   q(root, '#wave-empty').hidden = true;

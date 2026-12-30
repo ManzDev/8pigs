@@ -1,7 +1,10 @@
 import { randomizeSong, rerollAll, rerollChannel, saveState } from './state.js';
+import instruments from './instruments/index.js';
+import { randomizePatternMasks } from './music/patterns.js';
 import { debounce } from './utils/format.js';
 import { updateDetails } from './ui/details.js';
 import { updateChannelSeed, updateChannelUser } from './ui/channels.js';
+import { renderPatterns, syncPatternControls } from './ui/patterns.js';
 import { createPlaybackActions } from './playbackActions.js';
 import { createStructureActions } from './structureActions.js';
 import { createJsonActions } from './jsonActions.js';
@@ -33,9 +36,18 @@ export function createActions(app) {
     scheduleRender();
   }
 
+  function refreshPatterns() {
+    renderPatterns(app.ui.patterns, app.state, instruments);
+    syncPatternControls(document, app.state);
+  }
+
   function newSong() {
     randomizeSong(app.state);
+    rerollAll(app.state);
+    randomizePatternMasks(app.state.patterns);
     updateDetails(app.ui.details, app.state);
+    updateChannelsTwitchLabels();
+    refreshPatterns();
     persist();
     scheduleRender();
   }

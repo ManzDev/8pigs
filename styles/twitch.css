@@ -10,12 +10,16 @@
 .twitch-body { display: grid; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
 .twitch-body[hidden] { display: none; }
 .twitch-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; }
+.twitch-channel { display: inline-flex; align-items: center; gap: 7px; font-size: 9px; font-weight: 600; letter-spacing: 0.14em; color: var(--muted); }
+.twitch-channel input { width: 132px; height: 34px; padding: 0 9px; border: 1px solid var(--line-strong); background: #040405; color: var(--paper); font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; }
+.twitch-channel input:hover { border-color: var(--line-strong); }
+.twitch-channel input:focus-visible { outline: 2px solid var(--twitch); outline-offset: 2px; }
 .btn-rec { border-color: var(--red); background: rgba(255, 59, 48, 0.1); color: var(--paper); }
 .btn-rec:hover:not(:disabled) { border-color: var(--red); background: var(--red); color: #000; }
 .btn-rec.is-recording { border-color: var(--paper); background: var(--paper); color: #000; }
 .btn-rec.is-recording:hover:not(:disabled) { border-color: var(--red); background: var(--red); }
 .twitch-live { font-size: 9px; letter-spacing: 0.1em; color: var(--soft); }
-.twitch-hint { margin-left: auto; font-size: 8px; letter-spacing: 0.14em; color: var(--dim); text-align: right; }
+.twitch-hint { margin-left: auto; font-size: 11px; letter-spacing: 0.14em; color: var(--dim); text-align: right; }
 .twitch-hint[hidden] { display: none; }
 #panel-twitch .status-chip[data-state="idle"] .status-dot { background: var(--dim); box-shadow: none; animation: none; }
 #panel-twitch .status-chip[data-state="recording"] { border-color: var(--red); color: var(--paper); }

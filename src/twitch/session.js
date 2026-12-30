@@ -42,5 +42,10 @@ export function createSession(app) {
     return users;
   }
 
-  return { cancel, start, add, stop, get live() { return live; } };
+  function clear() {
+    recorder.clear();
+    live = { users: 0, messages: 0 };
+  }
+
+  return { cancel, start, add, stop, clear, get live() { return live; } };
 }

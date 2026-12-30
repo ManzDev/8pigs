@@ -1,3 +1,5 @@
+import { compactNumber, renderUserCard } from './twitchMarkup.js';
+
 const STATUS_LABEL = {
   disabled: 'DESACTIVADO',
   connecting: 'CONECTANDO…',
@@ -6,37 +8,6 @@ const STATUS_LABEL = {
   ready: 'LISTO',
   error: 'ERROR DE CONEXIÓN',
 };
-
-function compactNumber(value) {
-  return String(value).padStart(2, '0');
-}
-
-function renderUserCard(user) {
-  const card = document.createElement('article');
-  card.className = 'twitch-user';
-  card.draggable = true;
-  card.dataset.twitchUser = user.username;
-  card.title = `${user.nick}\n${user.messages.join('\n')}`;
-
-  const nick = document.createElement('h3');
-  nick.className = 'twitch-user-nick';
-  nick.textContent = `@${user.nick}`;
-
-  const seed = document.createElement('span');
-  seed.className = 'twitch-user-seed';
-  seed.textContent = `SEED ${user.seed}`;
-
-  const count = document.createElement('span');
-  count.className = 'twitch-user-count';
-  count.textContent = `${compactNumber(user.messages.length)} MENSAJES`;
-
-  const last = document.createElement('p');
-  last.className = 'twitch-user-msg';
-  last.textContent = user.messages[user.messages.length - 1] ?? '';
-
-  card.append(nick, seed, count, last);
-  return card;
-}
 
 export function updateTwitchPanel(root, view) {
   const panel = root.id === 'panel-twitch' ? root : root.querySelector('#panel-twitch');
@@ -50,6 +21,8 @@ export function updateTwitchPanel(root, view) {
   const live = root.querySelector('#twitch-live');
   const list = root.querySelector('#twitch-users');
   const hint = root.querySelector('#twitch-hint');
+  const channelInput = root.querySelector('#twitch-channel');
+  const channel = view.channel ?? 'manzdev';
 
   panel.classList.toggle('is-enabled', view.enabled);
   toggle.checked = view.enabled;
@@ -73,8 +46,9 @@ export function updateTwitchPanel(root, view) {
   } else if (view.status === 'error') {
     live.textContent = 'NO SE PUDO CARGAR MTMI · PULSA REC PARA REINTENTAR';
   } else {
-    live.textContent = 'CANAL MANZDEV · PULSA 🔴 REC PARA ESCUCHAR EL CHAT';
+    live.textContent = `CANAL ${channel.toUpperCase()} · PULSA 🔴 REC PARA ESCUCHAR EL CHAT`;
   }
+  if (channelInput && document.activeElement !== channelInput) channelInput.value = channel;
   hint.hidden = view.recording || view.users.length === 0;
 
   list.replaceChildren(...view.users.map(renderUserCard));
@@ -85,6 +59,12 @@ export function bindTwitchPanel(root, handlers) {
     handlers.onToggle(event.target.checked);
   });
   root.querySelector('#twitch-rec-btn').addEventListener('click', () => handlers.onRecordToggle());
+  root.querySelector('#twitch-clear-btn').addEventListener('click', () => handlers.onClear());
+  const channelInput = root.querySelector('#twitch-channel');
+  channelInput.addEventListener('change', () => handlers.onChannelChange(channelInput.value));
+  channelInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') channelInput.blur();
+  });
 
   const list = root.querySelector('#twitch-users');
   list.addEventListener('dragstart', (event) => {

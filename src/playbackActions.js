@@ -42,8 +42,22 @@ export function createPlaybackActions(app, persist) {
     if (app.current) app.player.toggle();
   }
 
+  function playFromStart() {
+    if (!app.current) return;
+    app.player.seek(0);
+    app.player.play();
+    app.handleTick(0);
+  }
+
   function fullPlayToggle() {
     if (app.fullCurrent) app.fullPlayer.toggle();
+  }
+
+  function fullPlayFromStart() {
+    if (!app.fullCurrent) return;
+    app.fullPlayer.seek(0);
+    app.fullPlayer.play();
+    app.handleFullTick(0);
   }
 
   function download() {
@@ -64,5 +78,5 @@ export function createPlaybackActions(app, persist) {
     playToggle();
   }
 
-  return { loopToggle, fullLoopToggle, masterVolume, seek, fullSeek, playToggle, fullPlayToggle, download, downloadFull, keydown };
+  return { loopToggle, fullLoopToggle, masterVolume, seek, fullSeek, playToggle, playFromStart, fullPlayToggle, fullPlayFromStart, download, downloadFull, keydown };
 }

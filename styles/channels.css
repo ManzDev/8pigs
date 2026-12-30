@@ -10,7 +10,7 @@
 .channel-swatch { grid-row: 1; width: 7px; height: 7px; border-radius: 50%; background: var(--ch); box-shadow: 0 0 10px color-mix(in srgb, var(--ch) 55%, transparent); }
 .channel-name-wrap { grid-row: 1; min-width: 0; transition: opacity 0.25s; }
 .channel-name { font-size: 30px; line-height: 0.82; letter-spacing: 0.02em; }
-.channel-role { margin-top: 2px; overflow: hidden; font-size: 9px; letter-spacing: 0.03em; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.channel-role { margin-top: 2px; overflow: hidden; font-size: 11px; letter-spacing: 0.03em; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
 .channel-user { display: inline-flex; max-width: 100%; margin-top: 4px; padding: 1px 5px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--twitch) 55%, transparent); background: rgba(169, 112, 255, 0.12); font-size: 8px; letter-spacing: 0.1em; color: var(--twitch); text-overflow: ellipsis; white-space: nowrap; }
 .channel-user[hidden] { display: none; }
 .channel.is-drop-target { outline: 1px dashed var(--twitch); outline-offset: -1px; background: linear-gradient(90deg, rgba(169, 112, 255, 0.16), transparent 70%); }

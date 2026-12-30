@@ -19,6 +19,8 @@ export function setupTwitch(app, ui, actions) {
   bindTwitchPanel(ui.twitch, {
     onToggle: (enabled) => (enabled ? controller.enable() : controller.disable()),
     onRecordToggle: controller.toggleRecording,
+    onClear: controller.clearUsers,
+    onChannelChange: controller.setChannel,
   });
   updateTwitchPanel(ui.twitch, controller.view());
   if (app.state.twitch.enabled) controller.resume();

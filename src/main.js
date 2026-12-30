@@ -38,6 +38,7 @@ bindChannels(ui.channels, state, {
   onAssignUser: twitchActions.assignUser,
 });
 bindPlayerPanel(document, {
+  onRestart: actions.playFromStart,
   onPlayToggle: actions.playToggle,
   onLoopToggle: actions.loopToggle,
   onMasterVolume: actions.masterVolume,
@@ -45,6 +46,7 @@ bindPlayerPanel(document, {
   onDownload: actions.download,
 });
 bindFullPlayerPanel(document, {
+  onRestart: actions.fullPlayFromStart,
   onPlayToggle: actions.fullPlayToggle,
   onLoopToggle: actions.fullLoopToggle,
   onDownload: actions.downloadFull,

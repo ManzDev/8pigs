@@ -15,7 +15,7 @@
 .reps-control input { width: 62px; height: 34px; padding: 0 6px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--paper); font-family: var(--font-display); font-size: 1.7rem; line-height: 1; text-align: center; -moz-appearance: textfield; appearance: textfield; }
 .reps-control input::-webkit-inner-spin-button, .reps-control input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .reps-control input:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
-.patterns-note { margin-left: auto; font-size: 8px; letter-spacing: 0.14em; color: var(--dim); text-align: right; }
+.patterns-note { margin-left: auto; font-size: 11px; letter-spacing: 0.14em; color: var(--dim); text-align: right; }
 
 .pattern-grid-wrap { overflow-x: auto; border-bottom: 1px solid var(--line); background: #040405; }
 .pattern-grid { --cols: 4; display: flex; flex-direction: column; min-width: calc(122px + var(--cols) * 46px); }
@@ -42,4 +42,4 @@
 .json-editor { display: block; width: 100%; min-height: 260px; padding: 12px 14px; border: 1px solid var(--line); background: #040405; color: var(--paper); font-family: var(--font-mono); font-size: 11px; line-height: 1.55; tab-size: 2; resize: vertical; }
 .json-editor:hover { border-color: var(--line-strong); }
 .json-editor:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-.json-hint { font-size: 8px; letter-spacing: 0.14em; color: var(--dim); }
+.json-hint { font-size: 11px; letter-spacing: 0.14em; color: var(--dim); }

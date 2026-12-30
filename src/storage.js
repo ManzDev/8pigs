@@ -1,6 +1,7 @@
 import { BARS_OPTIONS, BPM_RANGE, DEFAULTS, KEYS, SCALES, STORAGE_KEY } from './config.js';
 import { sanitizePatterns } from './music/patterns.js';
 import { seedFromMessages } from './twitch/recorder.js';
+import { DEFAULT_CHANNEL, normalizeChannel } from './twitch/channel.js';
 import { clamp } from './utils/format.js';
 
 export function sanitizeSong(raw = {}) {
@@ -31,7 +32,11 @@ function sanitizeUsers(raw) {
 }
 
 function sanitizeTwitch(raw) {
-  return { enabled: Boolean(raw?.enabled), users: sanitizeUsers(raw?.users) };
+  return {
+    enabled: Boolean(raw?.enabled),
+    channel: normalizeChannel(raw?.channel ?? DEFAULT_CHANNEL),
+    users: sanitizeUsers(raw?.users),
+  };
 }
 
 export function loadSavedState() {

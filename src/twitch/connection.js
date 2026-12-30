@@ -1,12 +1,15 @@
-const MTMI_URL = 'https://unpkg.com/mtmi@0.0.20/dist/index.js';
-const CHANNEL = 'manzdev';
+import { DEFAULT_CHANNEL, normalizeChannel } from './channel.js';
 
-export function createTwitchConnection({ onMessage, onStatus } = {}) {
+const MTMI_URL = 'https://unpkg.com/mtmi@0.0.20/dist/index.js';
+
+export function createTwitchConnection({ onMessage, onStatus, getChannel } = {}) {
   let client = null;
   let loading = null;
   let wanted = false;
   let started = false;
   let bound = false;
+
+  const currentChannel = () => normalizeChannel(getChannel?.() ?? DEFAULT_CHANNEL);
 
   async function loadClient() {
     if (loading) return loading;
@@ -41,7 +44,7 @@ export function createTwitchConnection({ onMessage, onStatus } = {}) {
     const instance = await loadClient();
     if (!wanted || started) return;
     started = true;
-    instance.connect({ channels: [CHANNEL], secure: true, debug: false });
+    instance.connect({ channels: [currentChannel()], secure: true, debug: false });
   }
 
   function disconnect() {

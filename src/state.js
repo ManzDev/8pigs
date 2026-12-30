@@ -25,7 +25,7 @@ export function createState() {
     fullLoop: saved?.fullLoop ?? false,
     instrumentsCollapsed: saved?.instrumentsCollapsed ?? false,
     patterns: sanitizePatterns(saved?.patterns),
-    twitch: saved?.twitch ?? { enabled: false, users: [] },
+    twitch: saved?.twitch ?? { enabled: false, channel: 'manzdev', users: [] },
   };
 }
 

@@ -7,6 +7,12 @@
 .status-chip[data-state="error"] .status-dot { background: var(--red); animation: none; }
 
 .transport { display: grid; grid-template-columns: auto minmax(170px, 0.85fr) auto minmax(220px, 1.15fr); gap: clamp(14px, 2vw, 26px); align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-bottom: 0; background: var(--surface); }
+.play-group { display: flex; align-items: center; gap: 8px; }
+.restart-btn { display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface-2); color: var(--soft); transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s var(--ease); }
+.restart-btn:hover:not(:disabled) { border-color: var(--green); color: var(--green); transform: scale(1.05); }
+.restart-btn:active:not(:disabled) { transform: scale(0.97); }
+.restart-btn:disabled { opacity: 0.28; }
+.restart-btn .icon { width: 18px; height: 18px; }
 .play-btn { position: relative; display: grid; place-items: center; flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; background: var(--paper); color: #000; transition: background 0.2s, transform 0.2s var(--ease); }
 .play-btn:hover:not(:disabled) { background: var(--green); transform: scale(1.05); }
 .play-btn:active:not(:disabled) { transform: scale(0.97); }
@@ -42,6 +48,6 @@
 .track-stats > div:last-child { padding-right: 0; border-right: 0; }
 .track-stats dt { font-size: 8px; letter-spacing: 0.14em; color: var(--dim); }
 .track-stats dd { font-size: 9px; font-weight: 600; letter-spacing: 0.1em; color: var(--soft); white-space: nowrap; }
-.player-tip { font-size: 8px; letter-spacing: 0.14em; color: var(--dim); white-space: nowrap; }
+.player-tip { font-size: 11px; letter-spacing: 0.14em; color: var(--dim); white-space: nowrap; }
 .player-tip kbd { margin-right: 4px; padding: 2px 5px; border: 1px solid var(--line-strong); border-radius: 0; font-family: var(--font-mono); font-size: 8px; color: var(--soft); }
 .player-tip span { margin: 0 3px; color: var(--dim); }

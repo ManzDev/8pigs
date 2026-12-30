@@ -1,17 +1,19 @@
 import { createSession } from './session.js';
 import { createTwitchConnection } from './connection.js';
+import { createChannelControl } from './channelControl.js';
+import { createRecording } from './recording.js';
+import { DEFAULT_CHANNEL } from './channel.js';
 
 export function createTwitchController(app, { onChange, persist } = {}) {
   const session = createSession(app);
   let recording = false;
   let status = app.state.twitch.enabled ? 'connecting' : 'disabled';
 
-  function view() {
-    return {
-      enabled: app.state.twitch.enabled,
-      status, recording, live: session.live, users: app.state.twitch.users,
-    };
-  }
+  const view = () => ({
+    enabled: app.state.twitch.enabled,
+    channel: app.state.twitch.channel ?? DEFAULT_CHANNEL,
+    status, recording, live: session.live, users: app.state.twitch.users,
+  });
 
   const emit = () => onChange?.(view());
 
@@ -23,6 +25,7 @@ export function createTwitchController(app, { onChange, persist } = {}) {
   }
 
   const connection = createTwitchConnection({
+    getChannel: () => app.state.twitch.channel,
     onMessage: (data) => {
       if (!recording || !app.state.twitch.enabled) return;
       if (!session.add(data)) return;
@@ -71,29 +74,14 @@ export function createTwitchController(app, { onChange, persist } = {}) {
     persist?.();
   }
 
-  function startRecording() {
-    if (!app.state.twitch.enabled) return;
-    session.start();
-    recording = true;
-    status = 'recording';
-    emit();
-    persist?.();
-    connect();
-  }
+  const ctx = {
+    session, connection, connect, emit, persist,
+    getRecording: () => recording,
+    setRecording: (value) => { recording = value; },
+    setStatus: (value) => { status = value; },
+  };
+  const recordingActions = createRecording(app, ctx);
+  const channelActions = createChannelControl(app, ctx);
 
-  function stopRecording() {
-    if (!recording) return;
-    recording = false;
-    session.stop();
-    status = 'ready';
-    emit();
-    persist?.();
-  }
-
-  function toggleRecording() {
-    if (recording) stopRecording();
-    else startRecording();
-  }
-
-  return { view, enable, resume, disable, toggleRecording };
+  return { view, enable, resume, disable, ...recordingActions, ...channelActions };
 }

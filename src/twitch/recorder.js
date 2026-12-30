@@ -50,6 +50,7 @@ export function createRecorder() {
 
   const stop = () => {
     recording = false;
+
     return [...users.values()].map((user) => ({
       ...user,
       messages: [...user.messages],
@@ -57,7 +58,12 @@ export function createRecorder() {
     }));
   };
 
+  const clear = () => {
+    users = new Map();
+    total = 0;
+  };
+
   const snapshot = () => ({ users: users.size, messages: total, recording });
 
-  return { reset, start, add, stop, snapshot };
+  return { reset, start, add, stop, clear, snapshot };
 }
