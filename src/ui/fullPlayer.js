@@ -7,6 +7,8 @@ export function bindFullPlayerPanel(root, handlers) {
   q(root, '#full-play-btn')?.addEventListener('click', () => handlers.onPlayToggle());
   q(root, '#full-loop-btn')?.addEventListener('click', () => handlers.onLoopToggle());
   q(root, '#full-download-btn')?.addEventListener('click', () => handlers.onDownload());
+  q(root, '#full-download-mid')?.addEventListener('click', () => handlers.onDownloadMidi());
+  q(root, '#full-download-json')?.addEventListener('click', () => handlers.onDownloadJson());
   const canvas = q(root, '#full-waveform');
   canvas?.addEventListener('click', (event) => {
     const box = canvas.getBoundingClientRect();

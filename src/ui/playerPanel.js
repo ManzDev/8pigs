@@ -36,8 +36,13 @@ export function syncMaster(root, volume) {
 
 export function setPlayingUI(root, playing) {
   const button = q(root, '#play-btn');
+  const quick = q(root, '#quick-play-btn');
   button.classList.toggle('is-playing', playing);
   button.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+  if (quick) {
+    quick.classList.toggle('is-playing', playing);
+    quick.setAttribute('aria-label', playing ? 'Pausar onda' : 'Reproducir onda');
+  }
   q(root, '#player-panel').classList.toggle('is-playing', playing);
 }
 
@@ -49,6 +54,8 @@ export function setRenderStatus(root, status, label) {
 export function setReadyUI(root, { duration, loop, volume, renderMs }) {
   q(root, '#play-btn').disabled = false;
   q(root, '#restart-btn').disabled = false;
+  const quick = q(root, '#quick-play-btn');
+  if (quick) quick.disabled = false;
   q(root, '#download-btn').disabled = false;
   q(root, '#time-total').textContent = formatTime(duration);
   q(root, '#wave-empty').hidden = true;

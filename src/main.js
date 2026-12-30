@@ -9,7 +9,7 @@ import { bindPlayerPanel, syncLoop, syncMaster } from './ui/playerPanel.js';
 import { bindFullPlayerPanel, syncFullLoop } from './ui/fullPlayer.js';
 import { bindPatterns, renderPatterns, syncPatternControls } from './ui/patterns.js';
 import { syncInstrumentsCollapse } from './ui/collapse.js';
-import { bindJsonPanel, syncJsonPanel } from './ui/jsonPanel.js';
+import { bindJsonImport, bindJsonPanel, syncJsonPanel } from './ui/jsonPanel.js';
 
 const q = (selector) => document.querySelector(selector);
 const ui = {
@@ -31,6 +31,7 @@ syncPatternControls(document, state);
 syncInstrumentsCollapse(document, state.instrumentsCollapsed);
 syncJsonPanel(document, state);
 bindJsonPanel(ui.json, { onApply: actions.applyJson });
+bindJsonImport(document, { onImport: actions.applyJson });
 const twitchActions = setupTwitch(app, ui, actions);
 bindChannels(ui.channels, state, {
   onMixChange: actions.mixChange,
@@ -50,6 +51,8 @@ bindFullPlayerPanel(document, {
   onPlayToggle: actions.fullPlayToggle,
   onLoopToggle: actions.fullLoopToggle,
   onDownload: actions.downloadFull,
+  onDownloadMidi: actions.downloadFullMidi,
+  onDownloadJson: actions.downloadFullJson,
   onSeek: actions.fullSeek,
 });
 bindPatterns(ui.patterns, {
@@ -58,6 +61,7 @@ bindPatterns(ui.patterns, {
   onRandomizePatterns: actions.randomizePatterns,
 });
 ui.instrumentsToggle?.addEventListener('click', actions.toggleInstruments);
+q('#quick-play-btn')?.addEventListener('click', actions.playToggle);
 ui.newSong.addEventListener('click', actions.newSong);
 ui.newVariation.addEventListener('click', actions.newVariation);
 window.addEventListener('resize', actions.resize);

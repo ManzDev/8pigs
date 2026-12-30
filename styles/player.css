@@ -7,6 +7,14 @@
 .status-chip[data-state="error"] .status-dot { background: var(--red); animation: none; }
 
 .transport { display: grid; grid-template-columns: auto minmax(170px, 0.85fr) auto minmax(220px, 1.15fr); gap: clamp(14px, 2vw, 26px); align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-bottom: 0; background: var(--surface); }
+.quick-play-btn { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--paper); color: #000; transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease); }
+.quick-play-btn:hover:not(:disabled) { background: var(--green); border-color: var(--green); transform: scale(1.05); }
+.quick-play-btn:active:not(:disabled) { transform: scale(0.97); }
+.quick-play-btn:disabled { opacity: 0.28; }
+.quick-play-btn.is-playing { background: var(--green); border-color: var(--green); }
+.quick-play-btn .icon { width: 15px; height: 15px; }
+.quick-play-btn.is-playing .icon-play { display: none; }
+.quick-play-btn.is-playing .icon-pause { display: inline-flex; }
 .play-group { display: flex; align-items: center; gap: 8px; }
 .restart-btn { display: grid; place-items: center; flex: 0 0 auto; width: 40px; height: 40px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface-2); color: var(--soft); transition: border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s var(--ease); }
 .restart-btn:hover:not(:disabled) { border-color: var(--green); color: var(--green); transform: scale(1.05); }

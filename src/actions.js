@@ -8,6 +8,7 @@ import { renderPatterns, syncPatternControls } from './ui/patterns.js';
 import { createPlaybackActions } from './playbackActions.js';
 import { createStructureActions } from './structureActions.js';
 import { createJsonActions } from './jsonActions.js';
+import { createExportActions } from './exportActions.js';
 
 export function createActions(app) {
   const persist = debounce(() => saveState(app.state), 240);
@@ -78,8 +79,9 @@ export function createActions(app) {
   const playback = createPlaybackActions(app, persist);
   const structure = createStructureActions(app, { persist, scheduleFullRender });
   const json = createJsonActions(app, { persist, scheduleRender });
+  const exporter = createExportActions(app);
   return {
     songChange, mixChange, newSong, newVariation, rerollChannelSeed, resize, persist, scheduleRender, scheduleFullRender,
-    ...playback, ...structure, ...json,
+    ...playback, ...structure, ...json, ...exporter,
   };
 }
