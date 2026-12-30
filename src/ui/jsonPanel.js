@@ -15,6 +15,25 @@ export function syncJsonPanel(root, state) {
   editor.value = JSON.stringify(buildConfig(state), null, 2);
 }
 
+export function bindJsonImport(root, handlers) {
+  const button = q(root, '#import-json-btn');
+  const input = q(root, '#import-json-input');
+  if (!button || !input) return;
+  button.addEventListener('click', () => input.click());
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      handlers.onImport(text);
+    } catch {
+      setJsonStatus(document, 'NO SE PUDO LEER EL ARCHIVO', 'error');
+    } finally {
+      input.value = '';
+    }
+  });
+}
+
 export function bindJsonPanel(root, handlers) {
   if (!root) return;
   const editor = q(root, '#json-config');

@@ -11,6 +11,7 @@ export const icons = {
   chevron: `<svg viewBox="0 0 24 24" ${stroke} aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`,
   copy: `<svg viewBox="0 0 24 24" ${stroke} aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></svg>`,
   check: `<svg viewBox="0 0 24 24" ${stroke} aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`,
+  upload: `<svg viewBox="0 0 24 24" ${stroke} aria-hidden="true"><path d="M12 20V8"/><path d="M7 13l5-5 5 5"/><path d="M4 4h16"/></svg>`,
 };
 
 export function hydrateIcons(root = document) {

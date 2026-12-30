@@ -23,9 +23,9 @@ pnpx servor . --reload
 
 - **03 · Instrumentos**: Canales por instrumento (drums, bass, hihat, synth, pad, lead y vocals).
 
-- **04 · Patrones**: grid de patrones que repite la onda base. Puedes repetir ese patrón varias veces.
+- **04 · Patrones**: grid de patrones que repite la onda base. Puedes repetir ese patrón varias veces. Incluye reproductor de canción completa y descargas en `.wav`, `.mid` (MIDI multipista) y `.json`.
 
-- **05 · Configuración JSON**: editor con la configuración completa de la canción (parámetros, canales con semilla/volumen/mute y patrones) para poder reconstruirla.
+- **05 · Configuración JSON**: editor con la configuración completa de la canción (parámetros, canales con semilla/volumen/mute y patrones) para poder reconstruirla. También se puede importar un `.json` desde el botón `IMPORTAR JSON` del panel 01.
 
 ## Tipografías
 
