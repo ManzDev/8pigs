@@ -1,0 +1,29 @@
+@keyframes pulse-led {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes scan {
+  from { transform: translateX(-14px); opacity: 0.35; }
+  to { transform: translateX(14px); opacity: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.panel { animation: rise 0.5s var(--ease) both; }
+#panel-details { animation-delay: 0.04s; }
+#panel-twitch { animation-delay: 0.07s; }
+#panel-channels { animation-delay: 0.1s; }
+#player-panel { animation-delay: 0.13s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
